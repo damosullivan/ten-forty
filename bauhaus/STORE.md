@@ -6,18 +6,19 @@
 - **UUID:** `93c8b851-8d18-4fbf-8050-a6efb9c1023f` (frozen at the 1.0.0 submission)
 - **App ID:** `67423f32b19d41b7b0732c6b`
 - **App page:** https://apps.rePebble.com/67423f32b19d41b7b0732c6b
-- **Version:** 1.1.1 built; 1.1.0 is the latest submitted release
+- **Version:** 1.1.1 is the latest submitted release
 - **Category:** Watchface
 - **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
 - **Settings:** one style, four values — black date (0), red date (1, colour
   only), inverted (2), date below (3). The watch stores the choice.
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** 1.0.0 and 1.1.0 are submitted; the app is **unlisted**
-(`unlisted: true`, `visible: false`). 1.1.0 is the latest store release, with
-the four styles, the settings page, 26 screenshots and the updated four-style
-description. **1.1.1** is built with the thicker ring/ticks, 4/3 hands and the
-restored 3 o'clock tick; it is not submitted yet.
+**Status:** 1.0.0, 1.1.0 and 1.1.1 are submitted; the app is **unlisted**
+(`unlisted: true`, `visible: false`). **1.1.1 is the latest store release**,
+with the thicker 2px ring/ticks, 4/3 hands, the restored 3 o'clock tick, the
+four styles, the settings page and 26 screenshots. The listing description
+says “eleven ticks” and matches the release. Pending sorting on the watch, then
+listing.
 
 ## Description
 
@@ -85,15 +86,15 @@ History:
 - [x] Build 1.1.1.
 - [x] Capture the 1.1.1 style set.
 - [x] `./test/run.sh` (geometry + page drift).
-- [ ] Push the updated settings page and check the live URL.
-- [ ] Publish 1.1.1 **unlisted**, replacing the screenshots.
+- [x] Push the updated settings page and check the live URL.
+- [x] Publish 1.1.1 unlisted, replacing the screenshots.
 - [ ] Install 1.1.1 on the watch and verify the new weight and the 3 tick.
 - [ ] Flip to **Listed**.
 
 A later release needs a fresh version number; screenshot-only uploads need one
 too. Visibility changes do not need a new version.
 
-## 1.1.1 publish command
+## 1.1.1 publish command (done)
 
 Run from `bauhaus/` after the page is live and the screenshots are captured:
 
