@@ -193,8 +193,9 @@ emulator's screen mask, not the face.
 - **1.0.0** submitted **2026-12-02** as an unlisted first release.
   App ID `67423f32b19d41b7b0732c6b`,
   page https://apps.rePebble.com/67423f32b19d41b7b0732c6b.
-- **1.1.0** is built with the four styles and settings page. It has not been
-  submitted yet. The store update should be published unlisted, verified on a
-  real watch, then listed. The 1.0.0 screenshots are now superseded by the
-  1.1.0 style set.
+- **1.1.0** submitted **2026-12-02** as an unlisted release with the four
+  styles, the settings page and 26 screenshots. The public app page still
+  serves 1.0.0 until 1.1.0 is verified and made visible. The listing
+  description still needs updating in the dashboard; the CLI cannot edit an
+  existing app's copy.
 - Dashboard: https://developer.rebble.com/dashboard

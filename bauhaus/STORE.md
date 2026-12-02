@@ -15,7 +15,9 @@
 - Dashboard: https://developer.rebble.com/dashboard
 
 **Status:** 1.0.0 was submitted **2026-12-02** as an unlisted first release.
-The 1.1.0 update is built and not yet submitted.
+The **1.1.0** update was submitted **2026-12-02** as an unlisted release with
+all 26 style screenshots. The public app page still serves 1.0.0 until 1.1.0 is
+verified and made visible; use the dashboard to install/preview 1.1.0.
 
 ## Description
 
@@ -85,8 +87,8 @@ First release (done):
 - [x] Build 1.1.0.
 - [x] Capture the style set.
 - [x] `./test/run.sh` (geometry + page drift).
-- [ ] Push `docs/bauhaus/config.html` and check the live URL.
-- [ ] Publish 1.1.0 **Unlisted**, replacing the screenshots.
+- [x] Push `docs/bauhaus/config.html` and check the live URL.
+- [x] Publish 1.1.0 **Unlisted**, replacing the screenshots.
 - [ ] Update the listing description in the dashboard.
 - [ ] Install from the store on the watch; verify the styles and the settings
       page on real hardware.
