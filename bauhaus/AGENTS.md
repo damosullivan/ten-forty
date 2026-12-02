@@ -41,7 +41,7 @@ page. There is no AppMessage key other than `Style`.
   for date-below it also puts the dial back in the centre of the visible area.
   Chalk reports no obstruction; aplite has no Quick View API.
 - **Aplite and diorite are included.** Vectors and the system font work on the
-  1-bit screens. Aplite uses 2.7KB of its 24KB RAM.
+  1-bit screens. Aplite uses 3.7KB of its 24KB RAM.
 - **Antialiasing is off.** Every platform renders the same crisp black/white
   dial; AA would soften the batons and the 1-bit edges.
 
@@ -176,6 +176,10 @@ emulator's screen mask, not the face.
   launches the face with the emulator's clock and stored style; the tick and
   AppMessage update it.
 - **`pebble screenshot` does not create directories.** `mkdir -p` first.
+- **The SDK warns about `usesPermissions`.** The JS only opens the hosted page
+  and uses localStorage; it needs no permission. The warning is expected. Do not
+  add Internet just to silence it, and do not use `manifestVersion: 1` unless the
+  permission model actually gets in the way.
 - **Emulator hygiene.** `pebble kill && pebble wipe`, then reinstall, if the
   screen shows the launcher or another face.
 - **The UUID is permanent.** `93c8b851-8d18-4fbf-8050-a6efb9c1023f`, frozen at
