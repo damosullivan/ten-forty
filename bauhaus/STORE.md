@@ -3,12 +3,16 @@
 ## Facts
 
 - **Name:** Bauhaus
-- **UUID:** `93c8b851-8d18-4fbf-8050-a6efb9c1023f` (permanent at submission)
-- **Version:** 1.0.0
+- **UUID:** `93c8b851-8d18-4fbf-8050-a6efb9c1023f` (frozen at submission)
+- **App ID:** `67423f32b19d41b7b0732c6b`
+- **App page:** https://apps.rePebble.com/67423f32b19d41b7b0732c6b
+- **Version:** 1.0.0, submitted unlisted 2026-12-02
 - **Category:** Watchface
 - **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
 - **No settings, no phone JS.**
-- Dashboard: https://developer.repebble.com/dashboard
+- **Status:** unlisted; install from the store link on the watch, verify, then
+  flip it to Listed in the dashboard.
+- Dashboard: https://developer.rebble.com/dashboard
 
 ## Description
 
@@ -42,15 +46,19 @@ fallback and no exact listing used it.
 
 ## Release checklist
 
-1. Check the name on the store.
-2. Bump `version` to a fresh number (numbers and dots only; never reuse one).
-3. `pebble build`.
-4. `./scripts/capture-screenshots.sh`, and check the images are exact size.
-5. Publish **Unlisted**.
-6. Install from the store on the watch, verify on real hardware.
-7. Flip to **Listed**.
+- [x] Check the name on the store.
+- [x] Bump `version` to 1.0.0.
+- [x] `pebble build`.
+- [x] `./scripts/capture-screenshots.sh`, exact size.
+- [x] Publish **Unlisted** on 2026-12-02.
+- [ ] Install from the store on the watch, verify on real hardware.
+- [ ] Flip to **Listed**.
 
-First publish:
+Dropping to listed does not need a new version; the dashboard controls
+visibility. A later release does need a fresh version number, and screenshot
+changes use a fresh version too.
+
+## First publish (already done)
 
 ```sh
 pebble publish \
@@ -63,4 +71,20 @@ pebble publish \
   --description "<the paragraph above>" \
   --source "https://github.com/damosullivan/ten-forty" \
   --screenshots screenshots/*_1.0.0_*.png
+```
+
+No `--is-published` means the release is created unlisted. The command returned
+app ID `67423f32b19d41b7b0732c6b`; the UUID is now permanent.
+
+Later releases:
+
+```sh
+pebble publish \
+  --pbw build/bauhaus.pbw \
+  --release-notes "..." \
+  --replace-screenshots \
+  --no-gif-all-platforms \
+  --is-published \
+  --non-interactive \
+  --screenshots screenshots/*_<version>_*.png
 ```

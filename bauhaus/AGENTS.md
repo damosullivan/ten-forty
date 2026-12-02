@@ -136,13 +136,20 @@ emulator's screen mask, not part of the face.
 - **Emulator hygiene.** A stale emulator shows the launcher, another face, or a
   crash dialog. `pebble kill && pebble wipe`, then reinstall.
 - **The UUID is permanent after the first publish.** It is
-  `93c8b851-8d18-4fbf-8050-a6efb9c1023f`; do not regenerate it.
+  `93c8b851-8d18-4fbf-8050-a6efb9c1023f`; it was frozen when the unlisted release
+  was created on 2026-12-02. Do not regenerate it.
 - **Name check done.** The store already has a watchface called "Bauhaus" (an
   abstract red-disc/blue-field composition). The name is kept deliberately;
   "Bauhaus Dial" is the checked fallback. See `STORE.md`.
 
 ## Publishing state
 
-Version **1.0.0**, not yet submitted. The store copy, screenshot list and
-release checks are in `STORE.md`. `watchapp.watchface` and the UUID freeze at
-submission.
+Version **1.0.0**, submitted **2026-12-02** as an unlisted first release.
+
+- App ID: `67423f32b19d41b7b0732c6b`
+- App page: https://apps.rePebble.com/67423f32b19d41b7b0732c6b
+- Dashboard: https://developer.rebble.com/dashboard
+
+The UUID and `watchapp.watchface` are now frozen. The next step is to install
+from the store link on a real watch, verify it, and flip the listing to Listed.
+The store copy, screenshot list and release checks are in `STORE.md`.
