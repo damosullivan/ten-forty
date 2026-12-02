@@ -181,9 +181,20 @@ display size. `screenshots/` names them `<platform>_<version>_<pose>.png`.
   `python3 scripts/make-menu-icon.py`; `pebble clean` if a resource config
   change leaves a stale `.pbpack`.
 
-## State
+## Publishing state
 
-Version **0.1.0**, prototype, never submitted. The UUID
-`ce084203-5afa-4ba3-a2b7-79358a174bd3` is a placeholder: freeze it at
-submission, it is permanent afterwards. `watchapp.watchface` is already true and
-cannot change after submission. The store copy is not written.
+Version **0.1.0**, published **unlisted** on 2026-12-02.
+
+- App ID: `ced42b718bcc4091916004ba`
+- App page: https://apps.rePebble.com/ced42b718bcc4091916004ba
+- The UUID `ce084203-5afa-4ba3-a2b7-79358a174bd3` is frozen at this submission.
+- The app is `visible: false`, `unlisted: true`. The 5.1.2 CLI hardcodes
+  `visible: true` / `isPublished: true`, so the visibility was set back through
+  the dashboard API; the exact commands are in `STORE.md`.
+- The settings page is the `/ten-forty/` Pages path. `/pebble/` is a 404.
+- Next: install from the store on the Time Steel, verify the five stages, the
+  settings page and the double-tap quiz, then flip to **Listed** when the
+  design is approved.
+
+`watchapp.watchface` is true and cannot change after submission. Store copy is
+in `STORE.md`.

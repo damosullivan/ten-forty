@@ -6,7 +6,7 @@
  *   node scripts/config-page.js --check   # fail if the page is stale
  *
  * The output is committed because GitHub Pages serves it as a plain file:
- * https://damosullivan.github.io/pebble/toddler-time/config.html, which is the
+ * https://damosullivan.github.io/ten-forty/toddler-time/config.html, which is the
  * URL in CONFIG_URL. iOS refuses to load a data: URI in the config webview, so
  * this file is how iPhone users reach their settings.
  *

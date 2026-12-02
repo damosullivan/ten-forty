@@ -72,7 +72,7 @@ pebble send-app-message --emulator basalt --int 10000=2   # 0..4
 ```
 
 Settings page (GitHub Pages):
-https://damosullivan.github.io/pebble/toddler-time/config.html
+https://damosullivan.github.io/ten-forty/toddler-time/config.html
 
 ## Design notes
 
@@ -84,6 +84,7 @@ Chalk/Emery/Gabbro). The system font tops out at 49px, which was too soft for
 this face. Roboto is Apache 2.0; the licence is in
 `resources/fonts/LICENSE.txt`.
 
-Version **0.1.0**, prototype, never submitted. The UUID
-`ce084203-5afa-4ba3-a2b7-79358a174bd3` is a placeholder: freeze it at
-submission.
+Version **0.1.0**, published **unlisted** on 2026-12-02 for a real-watch
+test. [Store page](https://apps.rePebble.com/ced42b718bcc4091916004ba). The
+UUID `ce084203-5afa-4ba3-a2b7-79358a174bd3` is now frozen; the next release
+needs a fresh version.

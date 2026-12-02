@@ -1,0 +1,143 @@
+# Store listing — Toddler Time
+
+## Facts
+
+- **Name:** Toddler Time
+- **UUID:** `ce084203-5afa-4ba3-a2b7-79358a174bd3` (frozen 2026-12-02)
+- **App ID:** `ced42b718bcc4091916004ba`
+- **App page:** https://apps.rePebble.com/ced42b718bcc4091916004ba
+- **Version:** 0.1.0, first unlisted release
+- **Category:** Watchface
+- **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
+- **Settings:** one **Stage** — half hours, quarters (clock), quarters
+  (to/past), ten minutes, five minutes. The watch stores the choice.
+- **Source:** https://github.com/damosullivan/ten-forty
+- Dashboard: https://developer.rebble.com/dashboard
+
+**Status:** 0.1.0 published **Unlisted** on 2026-12-02 for a real-watch test on
+a Time Steel. The app is `visible: false`, `unlisted: true`; the direct page
+resolves for installation and the store search hides it.
+
+## Description
+
+> A first clock for a child. The hour is big; the minutes are a fraction, above
+> the hour for “to” and below it for “past”. Five stages grow from half hours
+> to five minutes, so the face moves at her pace. Double-tap the watch for a
+> random time to ask about; the whole face inverts so a glance can’t mistake
+> the question for the real time. One setting in the Pebble app; the watch
+> keeps it.
+
+`pebble publish` cannot edit an existing app's description; edit it in the
+dashboard if the copy changes.
+
+## Settings page
+
+```
+https://damosullivan.github.io/ten-forty/toddler-time/config.html?v=2
+```
+
+The repo is still named `ten-forty`; `/pebble/` is a 404. The page is generated
+by `scripts/config-page.js` into `docs/toddler-time/config.html` and committed.
+If the page changes, bump the `?v=` in `src/pkjs/index.js`.
+
+## Screenshots
+
+Six Basalt poses at exact display size (144×168, no `--scale`):
+
+```
+screenshots/basalt_0.1.0_three-o-clock.png
+screenshots/basalt_0.1.0_quarter-past-pie.png
+screenshots/basalt_0.1.0_half-past.png
+screenshots/basalt_0.1.0_quarter-to.png
+screenshots/basalt_0.1.0_ten-to.png
+screenshots/basalt_0.1.0_five-past.png
+```
+
+The unlisted test uploads the Basalt set only. The other platforms build and
+pass the host layout tests; capture their sets before a public release.
+
+`images/quiz.png` is the 2× inverted-quiz image for the README, not a store
+screenshot.
+
+## Name check
+
+A store search for “Toddler Time” returned no exact match. There are similarly
+named faces (“It’s Time”, “TamaTime”, “TotoroTime”), but none use the name. If
+the store rejects it, **First Clock** is the fallback.
+
+## Release checklist
+
+- [x] Build 0.1.0.
+- [x] `./test/run.sh` (stage grammar, geometry, config-page drift).
+- [x] Six Basalt screenshots.
+- [x] Settings page live at the URL above.
+- [x] Publish **Unlisted** on 2026-12-02.
+- [x] Confirm `unlisted: true`, `visible: false`.
+- [ ] Install from the store on the Time Steel; verify the five stages, the
+      settings page and the double-tap quiz on real hardware.
+- [ ] Flip to **Listed** when the design is approved.
+
+A later release needs a fresh version number; screenshot-only uploads need one
+too. Visibility changes do not need a new version.
+
+## Publish command
+
+Run from `toddler-time/` after the page is live and the screenshots are
+captured:
+
+```sh
+pebble publish \
+  --pbw build/toddler-time.pbw \
+  --release-notes "First unlisted build: five stages from half hours to five minutes, a double-tap quiz, and an inverted quiz screen." \
+  --no-gif-all-platforms \
+  --non-interactive \
+  --name "Toddler Time" \
+  --version 0.1.0 \
+  --description "A first clock for a child. The hour is big; the minutes are a fraction, above the hour for 'to' and below it for 'past'. Five stages grow from half hours to five minutes. Double-tap for a random time to ask about; the face inverts so the question is never mistaken for the real time. One setting in the Pebble app." \
+  --source "https://github.com/damosullivan/ten-forty" \
+  --screenshots screenshots/*.png
+```
+
+No `--is-published`.
+
+**But check the app afterwards.** `pebble-tool` 5.1.2 does not honour
+`--is-published`: `publish.py` hardcodes `isPublished: "true"` for releases and
+`visible: "true"` when creating an app. Always read the dashboard's `unlisted`
+/ `visible` fields after a publish and set them back with the dashboard API if
+the app is visible.
+
+## Setting the app unlisted
+
+The dashboard uses an HttpOnly session cookie; the CLI's Bearer token is not
+enough for `/api/dashboard/...`. Exchange the CLI's Firebase ID token for a
+cookie, then PATCH the app:
+
+```sh
+TOKEN=$(python3 -c "import json;print(json.load(open('$HOME/.local/share/pebble-sdk/oauth_firebase/firebase_oauth_storage.json'))['id_token'])")
+curl -s -c /tmp/pebble-cookies -X POST -H 'Content-Type: application/json' \
+  -d "{\"idToken\":\"$TOKEN\"}" \
+  https://appstore-api.repebble.com/api/auth/firebase/session
+
+curl -s -b /tmp/pebble-cookies -X PATCH \
+  --form-string "visibility=unlisted" \
+  https://appstore-api.repebble.com/api/dashboard/apps/ced42b718bcc4091916004ba
+```
+
+Then `GET /api/dashboard/apps/<id>` and check `visible: false`,
+`unlisted: true`. Use `--form-string` for text fields containing `;`: curl's
+`-F` treats the rest of the value after a semicolon as form parameters and
+truncates it. The description was restored this way after the first PATCH.
+
+The dashboard itself is at https://appstore-api.rebble.com/dashboard; the app
+edit page is `/dashboard/apps/<id>/edit`.
+
+## Store host outage
+
+The old `rebble.com` API/dashboard hosts had a DNS outage on 2026-12-02. The
+new `appstore-api.rePebble.com` was up and the store page and dashboard API
+worked through it. The published PBW resolves through the new host
+(`appstore-api.rePebble.com` redirects to Cloudflare R2), but the store page's
+PBW field still names the old `appstore-api.rebble.com` host, so a store
+install may fail until the DNS recovers. Try the store page first; if the
+install fails, use Dev Connection / `pebble install --cloudpebble` with
+`build/toddler-time.pbw`.

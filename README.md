@@ -22,8 +22,9 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
   [Build](porthole/README.md) · [Spec](porthole/SPEC.md) ·
   [Design notes](porthole/AGENTS.md).
 - **[Toddler Time](toddler-time/)** — the hour big, the minutes as a fraction;
-  five stages that grow with a child, and a double-tap quiz. Prototype,
-  unpublished.
+  five stages that grow with a child, and a double-tap quiz. Unlisted
+  prototype.
+  [Store](https://apps.rePebble.com/ced42b718bcc4091916004ba) ·
   [Build](toddler-time/README.md) · [Spec](toddler-time/SPEC.md) ·
   [Design notes](toddler-time/AGENTS.md).
 
