@@ -1,0 +1,131 @@
+{
+  "name": "toddler-time",
+  "author": "Damien",
+  "version": "0.1.0",
+  "private": true,
+  "keywords": [
+    "pebble-app"
+  ],
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Toddler Time",
+    "uuid": "ce084203-5afa-4ba3-a2b7-79358a174bd3",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "capabilities": [
+      "configurable"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "messageKeys": [
+      "Stage"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu-icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "font",
+          "name": "FONT_HOUR_63",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 63,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "aplite",
+            "basalt",
+            "flint",
+            "diorite"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_HOUR_72",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 72,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "chalk"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_HOUR_88",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 88,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_HOUR_100",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 100,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_SMALL_25",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 25,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "aplite",
+            "basalt",
+            "flint",
+            "diorite"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_SMALL_29",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 29,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "chalk"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_SMALL_35",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 35,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "FONT_SMALL_40",
+          "file": "fonts/Roboto-Bold.ttf",
+          "pixelHeight": 40,
+          "characterRegex": "[0-9]",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        }
+      ]
+    },
+    "enableMultiJS": true
+  },
+  "description": "The hour big, the minutes as a fraction. Five stages that grow with a child."
+}

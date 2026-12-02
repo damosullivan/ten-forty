@@ -6,6 +6,7 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
   <img src="ten-forty/images/basalt.png" height="150" alt="Ten Forty">
   <img src="bauhaus/images/basalt.png" height="150" alt="Bauhaus">
   <img src="porthole/images/basalt.png" height="150" alt="Porthole">
+  <img src="toddler-time/images/basalt.png" height="150" alt="Toddler Time">
 </p>
 
 - **[Ten Forty](ten-forty/)** — the time, spelled in three stacked words.
@@ -20,6 +21,10 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
   and the minute ride invisible orbits like hands. Prototype, unpublished.
   [Build](porthole/README.md) · [Spec](porthole/SPEC.md) ·
   [Design notes](porthole/AGENTS.md).
+- **[Toddler Time](toddler-time/)** — the hour big, the minutes as a fraction;
+  five stages that grow with a child. Prototype, unpublished.
+  [Build](toddler-time/README.md) · [Spec](toddler-time/SPEC.md) ·
+  [Design notes](toddler-time/AGENTS.md).
 
 ## Build
 

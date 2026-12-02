@@ -1,7 +1,8 @@
 # AGENTS.md
 
 Pebble-wide context for this repo. The faces have their own notes:
-`ten-forty/AGENTS.md` for Ten Forty, `bauhaus/SPEC.md` for the Bauhaus concept.
+`ten-forty/AGENTS.md`, `bauhaus/AGENTS.md`, `porthole/AGENTS.md` and
+`toddler-time/AGENTS.md`.
 
 ## What this is
 
@@ -14,6 +15,8 @@ project, built and published from its own directory:
   seven platforms including the 1-bit screens.
 - `porthole/` — the clock with no dial: two round windows riding invisible
   orbits. Prototype at 0.1.0, unpublished.
+- `toddler-time/` — the first clock: the hour big, the minutes as a fraction,
+  five stages from half hours to five minutes. Prototype at 0.1.0, unpublished.
 
 The repo does not give Pebble a workspace: `pebble build` still runs inside one
 project directory. The repo shares the context, not the build system.
@@ -30,10 +33,12 @@ project directory. The repo shares the context, not the build system.
 ├── docs/                  GitHub Pages root
 │   ├── .nojekyll
 │   ├── ten-forty/config.html
-│   └── bauhaus/config.html
+│   ├── bauhaus/config.html
+│   └── toddler-time/config.html
 ├── ten-forty/             the text clock (full Pebble project)
 ├── bauhaus/               the instrument dial (full Pebble project)
 ├── porthole/              the two-window clock (prototype, full project)
+├── toddler-time/          the first clock (prototype, full project)
 ├── baseline/              upstream clone (gitignored)
 ├── fonts-src/             candidate fonts (gitignored)
 └── shots/                 design screenshots (gitignored)
