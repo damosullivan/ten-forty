@@ -1,0 +1,39 @@
+{
+  "name": "one-hand",
+  "author": "Damien",
+  "version": "0.1.0",
+  "private": true,
+  "keywords": [
+    "pebble-app"
+  ],
+  "dependencies": {},
+  "pebble": {
+    "displayName": "One Hand",
+    "uuid": "33ab47b3-96e3-42e1-bea9-ddbe30309fdf",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "aplite",
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "capabilities": [],
+    "watchapp": {
+      "watchface": true
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu-icon.png",
+          "menuIcon": true
+        }
+      ]
+    }
+  },
+  "description": "One minute hand on a round dial; a window at its tip carries the minute, a window at the centre the hour."
+}

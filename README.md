@@ -5,6 +5,7 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
 <p align="center">
   <img src="ten-forty/images/basalt.png" height="150" alt="Ten Forty">
   <img src="bauhaus/images/basalt.png" height="150" alt="Bauhaus">
+  <img src="porthole/images/basalt.png" height="150" alt="Porthole">
 </p>
 
 - **[Ten Forty](ten-forty/)** — the time, spelled in three stacked words.
@@ -14,6 +15,10 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
 - **[Bauhaus](bauhaus/)** — a quiet instrument dial built from the watch's own
   primitives. [Build](bauhaus/README.md) · [Spec](bauhaus/SPEC.md) ·
   [Design notes](bauhaus/AGENTS.md) · [Store copy](bauhaus/STORE.md).
+- **[Porthole](porthole/)** — two round windows on an empty screen; the hour
+  and the minute ride invisible orbits like hands. Prototype, unpublished.
+  [Build](porthole/README.md) · [Spec](porthole/SPEC.md) ·
+  [Design notes](porthole/AGENTS.md).
 
 ## Build
 
