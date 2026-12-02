@@ -14,10 +14,10 @@
   the choice.
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** 1.0.0 was submitted **2026-12-02** as an unlisted first release.
-The **1.1.0** update was submitted **2026-12-02** as an unlisted release with
-all 26 style screenshots. The public app page still serves 1.0.0 until 1.1.0 is
-verified and made visible; use the dashboard to install/preview 1.1.0.
+**Status:** 1.0.0 and 1.1.0 are both submitted. **1.1.0 is the latest release
+and the app is unlisted** (`unlisted: true`, `visible: false`). The listing
+description was updated on **2026-12-02** with the four-style copy. The direct
+app page still resolves for installation; the store search hides it.
 
 ## Description
 
@@ -88,8 +88,8 @@ First release (done):
 - [x] Capture the style set.
 - [x] `./test/run.sh` (geometry + page drift).
 - [x] Push `docs/bauhaus/config.html` and check the live URL.
-- [x] Publish 1.1.0 **Unlisted**, replacing the screenshots.
-- [ ] Update the listing description in the dashboard.
+- [x] Publish 1.1.0 unlisted, replacing the screenshots.
+- [x] Update the listing description to the four-style copy.
 - [ ] Install from the store on the watch; verify the styles and the settings
       page on real hardware.
 - [ ] Flip to **Listed**.
@@ -113,6 +113,25 @@ pebble publish \
 ```
 
 No `--is-published`: the release is created unlisted, like 1.0.0.
+
+**But check the app afterwards.** `pebble-tool` 5.1.2 does not honour
+`--is-published`: `publish.py` hardcodes `isPublished: "true"` for releases and
+`visible: "true"` when creating an app. Both Bauhaus releases were therefore
+listed on 2026-12-02 until the app was set back to `visibility=unlisted` through
+the dashboard API (`unlisted: true`, `visible: false`). Always read the
+dashboard's `unlisted` / `visible` fields after a publish.
+
+## Store host outage (2026-12-02)
+
+The old `rebble.com` API/dashboard hosts (`appstore-api.rebble.com`,
+`developer.rebble.com`) had a DNS outage on 2026-12-02. The new
+`appstore-api.rePebble.com` was up and the store page and dashboard API worked
+through it. The store page's PBW link still points at the old `.com` host, so a
+store install may fail until the DNS recovers. For a real-watch check, use Dev
+Connection / `pebble install --cloudpebble` with the 1.1.0 build instead.
+
+The GitHub Pages settings page is independent of the Rebble hosts and was live
+throughout.
 
 ## First publish (done)
 

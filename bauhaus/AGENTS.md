@@ -190,12 +190,15 @@ emulator's screen mask, not the face.
 
 ## Publishing state
 
-- **1.0.0** submitted **2026-12-02** as an unlisted first release.
+- **1.0.0** submitted **2026-12-02**, then superseded by 1.1.0.
   App ID `67423f32b19d41b7b0732c6b`,
   page https://apps.rePebble.com/67423f32b19d41b7b0732c6b.
-- **1.1.0** submitted **2026-12-02** as an unlisted release with the four
-  styles, the settings page and 26 screenshots. The public app page still
-  serves 1.0.0 until 1.1.0 is verified and made visible. The listing
-  description still needs updating in the dashboard; the CLI cannot edit an
-  existing app's copy.
+- **1.1.0** is the latest release, with the four styles, the settings page and
+  26 screenshots. The app is unlisted (`unlisted: true`, `visible: false`) and
+  the listing description was updated to the four-style copy on 2026-12-02.
+  Pending real-watch verification, then list it.
+- **CLI bug:** `pebble-tool` 5.1.2 ignores `--is-published`; it hardcodes
+  `isPublished: "true"` and creates apps `visible: "true"`. Both releases were
+  briefly listed. Check the dashboard's `unlisted`/`visible` after a publish and
+  set `visibility=unlisted` if needed.
 - Dashboard: https://developer.rebble.com/dashboard
