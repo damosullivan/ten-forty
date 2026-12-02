@@ -5,7 +5,7 @@
  *   node scripts/config-page.js --check   # fail if the page is stale
  *
  * GitHub Pages serves the file as-is. The phone opens
- *   https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.0
+ *   https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1
  * with the current style in the fragment. The page returns {Style:n} through
  * pebblejs://close.
  *
@@ -52,15 +52,14 @@ function preview(style) {
           esc(STYLES[style].label) + '">';
   s += '<rect width="112" height="148" rx="7" fill="' + bg + '"/>';
   s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
-       '" fill="none" stroke="' + ink + '" stroke-width="1.2"/>';
+       '" fill="none" stroke="' + ink + '" stroke-width="2"/>';
 
   for (var i = 1; i < 12; i++) {
-    if (i === 3) continue;
     var outer = pt(i * 30, r - 1);
     var inner = pt(i * 30, r - (i === 6 || i === 9 ? 7 : 5));
     s += '<line x1="' + inner[0].toFixed(1) + '" y1="' + inner[1].toFixed(1) +
          '" x2="' + outer[0].toFixed(1) + '" y2="' + outer[1].toFixed(1) +
-         '" stroke="' + ink + '" stroke-width="1"/>';
+         '" stroke="' + ink + '" stroke-width="2"/>';
   }
 
   var tip = pt(0, r - 5);
@@ -73,10 +72,10 @@ function preview(style) {
   var m = pt(60, 37);
   s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + h[0].toFixed(1) +
        '" y2="' + h[1].toFixed(1) + '" stroke="' + ink +
-       '" stroke-width="3" stroke-linecap="round"/>';
+       '" stroke-width="4" stroke-linecap="round"/>';
   s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + m[0].toFixed(1) +
        '" y2="' + m[1].toFixed(1) + '" stroke="' + ink +
-       '" stroke-width="2" stroke-linecap="round"/>';
+       '" stroke-width="3" stroke-linecap="round"/>';
   s += '<circle cx="' + cx + '" cy="' + cy + '" r="2" fill="' + ink + '"/>';
 
   if (style === 3) {
@@ -84,11 +83,11 @@ function preview(style) {
          'font-family="-apple-system,Roboto,sans-serif" font-size="13" ' +
          'font-weight="700" fill="' + ink + '">TUE 16</text>';
   } else {
-    s += '<rect x="' + (cx + 18) + '" y="' + (cy - 7) +
-         '" width="30" height="15" fill="' + win + '"/>';
-    s += '<text x="' + (cx + 33) + '" y="' + (cy + 4) +
+    s += '<rect x="' + (cx + 15) + '" y="' + (cy - 7) +
+         '" width="24" height="14" fill="' + win + '"/>';
+    s += '<text x="' + (cx + 27) + '" y="' + (cy + 4) +
          '" text-anchor="middle" font-family="-apple-system,Roboto,sans-serif" ' +
-         'font-size="10" font-weight="700" fill="' + winInk + '">16</text>';
+         'font-size="9" font-weight="700" fill="' + winInk + '">16</text>';
   }
   s += '</svg>';
   return s;

@@ -5,7 +5,7 @@ four styles and settings page were added 2026-12-02.
 
 ## What this is
 
-A vector instrument dial for Pebble. A white dial, a 1px black ring, ten ticks
+A vector instrument dial for Pebble. A white dial, a 2px black ring, eleven ticks
 and a 7x7 triangle at 12, two baton hands, and a date. No numerals on the dial,
 no logo, no second hand, no animation.
 
@@ -44,6 +44,10 @@ page. There is no AppMessage key other than `Style`.
   1-bit screens. Aplite uses 3.7KB of its 24KB RAM.
 - **Antialiasing is off.** Every platform renders the same crisp black/white
   dial; AA would soften the batons and the 1-bit edges.
+- **Thicker lines after real-watch testing.** The 1px ring and ticks and the
+  3/2 hands read as hairlines on the watch. The ring and ticks are now 2px and
+  the batons 4/3, and the 3 o'clock tick is back outside the date window. The
+  original 1px numbers are in `SPEC.md`'s history note.
 
 ## Geometry
 
@@ -53,24 +57,24 @@ length scales with the dial: `bh_scale(v) = round(v * dial / 120)`. The dial is
 
 | Element | 120px reference |
 |---|---|
-| Dial | 120 diameter, centred, 1px ring |
-| Ticks | 1px wide, 4 long, ending 1px inside the ring; 6 and 9 are 6 long |
+| Dial | 120 diameter, centred, 2px ring |
+| Ticks | 2px wide, 4 long, ending 1px inside the ring; 6 and 9 are 6 long; the 3 tick sits outside the date window |
 | Triangle | 7 wide, 7 tall, tip 5 inside the ring, base 12 inside |
-| Hour hand | 30 long, 3 thick, round tip |
-| Minute hand | 48 long, 2 thick, round tip |
+| Hour hand | 30 long, 4 thick, round tip |
+| Minute hand | 48 long, 3 thick, round tip |
 | Centre cap | 4 diameter |
 | Date window | 22x14, right edge 45 from the centre (0.75R), vertically centred |
 | Date type | system Gothic bold, about 10px; digits' ink ~9px tall |
 
 | Platform | Screen | Dial | r | Date | Hour | Minute | QV dial |
 |---|---|---|---|---|---|---|---|
-| aplite | 144x168 | 120 | 60 | 22x14 | 30/3 | 48/2 | n/a |
-| basalt | 144x168 | 120 | 60 | 22x14 | 30/3 | 48/2 | 108 |
-| flint | 144x168 | 120 | 60 | 22x14 | 30/3 | 48/2 | 108 |
-| chalk | 180x180 | 150 | 75 | 28x18 | 38/4 | 60/3 | 150 |
-| diorite | 144x168 | 120 | 60 | 22x14 | 30/3 | 48/2 | 108 |
-| emery | 200x228 | 166 | 83 | 30x19 | 42/4 | 66/3 | 160 |
-| gabbro | 260x260 | 216 | 108 | 40x25 | 54/5 | 86/4 | 114 |
+| aplite | 144x168 | 120 | 60 | 22x14 | 30/4 | 48/3 | n/a |
+| basalt | 144x168 | 120 | 60 | 22x14 | 30/4 | 48/3 | 108 |
+| flint | 144x168 | 120 | 60 | 22x14 | 30/4 | 48/3 | 108 |
+| chalk | 180x180 | 150 | 75 | 28x18 | 38/5 | 60/4 | 150 |
+| diorite | 144x168 | 120 | 60 | 22x14 | 30/4 | 48/3 | 108 |
+| emery | 200x228 | 166 | 83 | 30x19 | 42/6 | 66/4 | 160 |
+| gabbro | 260x260 | 216 | 108 | 40x25 | 54/7 | 86/5 | 114 |
 
 The date-below style reserves a line under the dial. The dial is reduced only
 if the block (dial + line + gap) would not clear the screen edges; the round
@@ -101,7 +105,7 @@ dial, the below line and the Quick View shrink for every platform.
   `scripts/config-page.js` and committed. It is four preview cards, one Save
   button. The current style arrives in the URL fragment; Save returns
   `{Style:n}` through `pebblejs://close`.
-- **Live URL:** `https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.0`.
+- **Live URL:** `https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1`.
   The GitHub repository is still named **ten-forty**; `/pebble/` is a 404. If
   the repo is renamed, update `CONFIG_URL` in `src/pkjs/index.js` and the path
   comment in the generator. Pages caches HTML, so bump the `?v=` when the page
@@ -121,10 +125,14 @@ is not, a red window turns the hand caps and centre dot red too.
 Four rasterisation choices are load-bearing:
 
 - **The ring is 120 short chords, not `graphics_draw_circle`.** With AA off,
-  `graphics_draw_circle` leaves gaps at 1-bit.
+  `graphics_draw_circle` leaves gaps at 1-bit. Two concentric runs at r and r-1
+  give the 2px stroke.
+- **Ticks are two parallel 1px lines.** A stroke width of 2 is rounded to 3 by
+  the graphics primitives, which is too heavy for a 4px mark. The 3 o'clock
+  tick is drawn like the rest; it sits outside the date window.
 - **The hands are scanline-filled quads, not GPath.** `gpath_draw_filled`
-  under-covers a 2px-wide quad; parallel 1px lines stripe. The half-open edge
-  rule stops a horizontal 2px hand from becoming three rows thick.
+  under-covers a 3px-wide quad; parallel 1px lines stripe. The half-open edge
+  rule stops a horizontal 3px hand from gaining an extra row.
 - **The triangle is filled row by row.** GPath turned a 7x7 triangle into 5x5.
 - **The date digits are drawn after the hands.** The window swallows the hand;
   at 3:15 the number stays whole. The date-below line is drawn last too.
@@ -149,12 +157,13 @@ pebble send-app-message --emulator basalt --int 10000=1
 pebble screenshot --no-open --emulator basalt /tmp/out.png
 ./test/run.sh                        # geometry + config-page drift
 node scripts/config-page.js --write  # after changing the page
-./scripts/capture-screenshots.sh     # 1.1.0 store set, exact display size
+./scripts/capture-screenshots.sh     # 1.1.1 store set, exact display size
 ../scripts/build-all.sh              # every face in the monorepo
 ```
 
 `screenshots/` holds four styles per colour platform and three on aplite/diorite
-(red is skipped; it would look black). The date is pinned to 2027-11-16, a
+(red is skipped; it would look black). The 1.1.1 set is the current one; the
+1.0.0 and 1.1.0 sets remain for history. The date is pinned to 2027-11-16, a
 Tuesday, so the below line reads `TUE 16` like the sheet. `images/style-*.png`
 are 2x README copies of the basalt set.
 
@@ -193,10 +202,12 @@ emulator's screen mask, not the face.
 - **1.0.0** submitted **2026-12-02**, then superseded by 1.1.0.
   App ID `67423f32b19d41b7b0732c6b`,
   page https://apps.rePebble.com/67423f32b19d41b7b0732c6b.
-- **1.1.0** is the latest release, with the four styles, the settings page and
-  26 screenshots. The app is unlisted (`unlisted: true`, `visible: false`) and
+- **1.1.0** is the latest store release, with the four styles, the settings page
+  and 26 screenshots. The app is unlisted (`unlisted: true`, `visible: false`) and
   the listing description was updated to the four-style copy on 2026-12-02.
-  Pending real-watch verification, then list it.
+- **1.1.1** is built with the thicker 2px ring/ticks, 4/3 hands and the restored
+  3 o'clock tick. It has not been submitted; verify on the watch, then publish
+  the update and list it.
 - **CLI bug:** `pebble-tool` 5.1.2 ignores `--is-published`; it hardcodes
   `isPublished: "true"` and creates apps `visible: "true"`. Both releases were
   briefly listed. Check the dashboard's `unlisted`/`visible` after a publish and

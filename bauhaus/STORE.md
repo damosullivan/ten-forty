@@ -6,25 +6,25 @@
 - **UUID:** `93c8b851-8d18-4fbf-8050-a6efb9c1023f` (frozen at the 1.0.0 submission)
 - **App ID:** `67423f32b19d41b7b0732c6b`
 - **App page:** https://apps.rePebble.com/67423f32b19d41b7b0732c6b
-- **Version:** 1.1.0 built; 1.0.0 is the only submitted release
+- **Version:** 1.1.1 built; 1.1.0 is the latest submitted release
 - **Category:** Watchface
 - **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
 - **Settings:** one style, four values — black date (0), red date (1, colour
-  only), inverted (2), date below (3). Use the settings page; the watch stores
-  the choice.
+  only), inverted (2), date below (3). The watch stores the choice.
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** 1.0.0 and 1.1.0 are both submitted. **1.1.0 is the latest release
-and the app is unlisted** (`unlisted: true`, `visible: false`). The listing
-description was updated on **2026-12-02** with the four-style copy. The direct
-app page still resolves for installation; the store search hides it.
+**Status:** 1.0.0 and 1.1.0 are submitted; the app is **unlisted**
+(`unlisted: true`, `visible: false`). 1.1.0 is the latest store release, with
+the four styles, the settings page, 26 screenshots and the updated four-style
+description. **1.1.1** is built with the thicker ring/ticks, 4/3 hands and the
+restored 3 o'clock tick; it is not submitted yet.
 
 ## Description
 
-Use this for the 1.1.0 listing (the CLI cannot edit an existing app's
-description; update it in the dashboard):
+The live listing copy, updated 2026-12-02 (the CLI cannot edit an existing
+app's description; this was applied through the dashboard API):
 
-> A quiet instrument dial for Pebble. A white dial, a thin black ring, ten
+> A quiet instrument dial for Pebble. A white dial, a thin black ring, eleven
 > ticks and a triangle at 12, plain baton hands, and a date. Drawn entirely
 > from vector primitives and the system font: no numerals, no second hand.
 >
@@ -32,37 +32,35 @@ description; update it in the dashboard):
 > inverted black/white face, and the date below the dial. One setting in the
 > Pebble app; the watch keeps it.
 
-The 1.0.0 description (still live until the dashboard is updated) is the
-previous paragraph without the styles.
-
 ## Settings page
 
 ```
-https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.0
+https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1
 ```
 
 The repo is still named `ten-forty`; `/pebble/` is a 404. The page is generated
-by `bauhaus/scripts/config-page.js` into `docs/bauhaus/config.html` and committed.
-If the page changes, bump the `?v=` in `src/pkjs/index.js`.
+by `bauhaus/scripts/config-page.js` into `docs/bauhaus/config.html` and
+committed. If the page changes, bump the `?v=` in `src/pkjs/index.js`.
 
 ## Screenshots
 
-The 1.1.0 set is four styles per colour platform and three on the 1-bit
+The 1.1.1 set is four styles per colour platform and three on the 1-bit
 platforms (red would duplicate black):
 
 ```
-screenshots/<platform>_1.1.0_1-black.png
-screenshots/<platform>_1.1.0_2-red.png        # colour platforms only
-screenshots/<platform>_1.1.0_3-inverted.png
-screenshots/<platform>_1.1.0_4-below.png
+screenshots/<platform>_1.1.1_1-black.png
+screenshots/<platform>_1.1.1_2-red.png        # colour platforms only
+screenshots/<platform>_1.1.1_3-inverted.png
+screenshots/<platform>_1.1.1_4-below.png
 ```
 
-26 files in total, exact display size. The date is pinned to 2027-11-16, a
-Tuesday, so the below style reads `TUE 16`. Regenerate with
+26 files, exact display size. The date is pinned to 2027-11-16, a Tuesday, so
+the below style reads `TUE 16`. Regenerate with
 `scripts/capture-screenshots.sh`; the style id is read from
 `build/js/message_keys.json`.
 
-The old `*_1.0.0_*` screenshots remain for history; the update replaces them.
+The `*_1.0.0_*` and `*_1.1.0_*` sets remain for history. The 1.1.1 update
+replaces the store screenshots.
 
 ## Name check
 
@@ -74,52 +72,47 @@ duplicate becomes a problem, **Bauhaus Dial** was the checked fallback.
 
 ## Release checklist
 
-First release (done):
+History:
 
-- [x] Check the name.
-- [x] Build 1.0.0.
-- [x] Capture the two-pose set.
-- [x] Publish **Unlisted** on 2026-12-02.
+- [x] 1.0.0 — name check, build, screenshots, published.
+- [x] 1.1.0 — four styles, settings page, 26 screenshots, published unlisted.
+- [x] 1.1.0 — description updated to the four-style copy.
+- [x] 1.1.0 — app set back to `unlisted: true`, `visible: false`.
 
-1.1.0 update:
+1.1.1 (current):
 
-- [x] Add the four styles and the settings page.
-- [x] Build 1.1.0.
-- [x] Capture the style set.
+- [x] Thicker 2px ring/ticks, 4/3 hands, restored 3 o'clock tick.
+- [x] Build 1.1.1.
+- [x] Capture the 1.1.1 style set.
 - [x] `./test/run.sh` (geometry + page drift).
-- [x] Push `docs/bauhaus/config.html` and check the live URL.
-- [x] Publish 1.1.0 unlisted, replacing the screenshots.
-- [x] Update the listing description to the four-style copy.
-- [ ] Install from the store on the watch; verify the styles and the settings
-      page on real hardware.
+- [ ] Push the updated settings page and check the live URL.
+- [ ] Publish 1.1.1 **unlisted**, replacing the screenshots.
+- [ ] Install 1.1.1 on the watch and verify the new weight and the 3 tick.
 - [ ] Flip to **Listed**.
 
 A later release needs a fresh version number; screenshot-only uploads need one
 too. Visibility changes do not need a new version.
 
-## 1.1.0 publish command
+## 1.1.1 publish command
 
 Run from `bauhaus/` after the page is live and the screenshots are captured:
 
 ```sh
 pebble publish \
   --pbw build/bauhaus.pbw \
-  --release-notes "Four dial styles: black date, red date, inverted, and the date below the dial. One settings page." \
+  --release-notes "Thicker ring, ticks and hands; the 3 o'clock tick is back outside the date window." \
   --replace-screenshots \
   --no-gif-all-platforms \
   --non-interactive \
-  --version 1.1.0 \
-  --screenshots screenshots/*_1.1.0_*.png
+  --version 1.1.1 \
+  --screenshots screenshots/*_1.1.1_*.png
 ```
-
-No `--is-published`: the release is created unlisted, like 1.0.0.
 
 **But check the app afterwards.** `pebble-tool` 5.1.2 does not honour
 `--is-published`: `publish.py` hardcodes `isPublished: "true"` for releases and
-`visible: "true"` when creating an app. Both Bauhaus releases were therefore
-listed on 2026-12-02 until the app was set back to `visibility=unlisted` through
-the dashboard API (`unlisted: true`, `visible: false`). Always read the
-dashboard's `unlisted` / `visible` fields after a publish.
+`visible: "true"` when creating an app. Both earlier releases were therefore
+listed until the app was set back to `visibility=unlisted` through the dashboard
+API. Always read the dashboard's `unlisted` / `visible` fields after a publish.
 
 ## Store host outage (2026-12-02)
 
@@ -128,7 +121,7 @@ The old `rebble.com` API/dashboard hosts (`appstore-api.rebble.com`,
 `appstore-api.rePebble.com` was up and the store page and dashboard API worked
 through it. The store page's PBW link still points at the old `.com` host, so a
 store install may fail until the DNS recovers. For a real-watch check, use Dev
-Connection / `pebble install --cloudpebble` with the 1.1.0 build instead.
+Connection / `pebble install --cloudpebble` with the 1.1.1 build instead.
 
 The GitHub Pages settings page is independent of the Rebble hosts and was live
 throughout.

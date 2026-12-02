@@ -15,7 +15,7 @@
  * scripts/config-page.js.
  */
 
-var CONFIG_URL = 'https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.0';
+var CONFIG_URL = 'https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1';
 
 /* Mirrors DEFAULT_STYLE in scripts/config-page.js. If you add a style or a
  * setting, change both. */

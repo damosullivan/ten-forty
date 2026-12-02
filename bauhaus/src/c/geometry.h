@@ -106,9 +106,9 @@ static inline BhMetrics bh_metrics(int16_t screen_w, int16_t screen_h, BhRect vi
   m.tri_base = bh_scale(12, dial);
 
   m.hour_len = bh_scale(30, dial);
-  m.hour_w = bh_scale(3, dial);
+  m.hour_w = bh_scale(4, dial);
   m.min_len = bh_scale(48, dial);
-  m.min_w = bh_scale(2, dial);
+  m.min_w = bh_scale(3, dial);
   m.cap_d = bh_scale(4, dial);
 
   m.date_w = bh_scale(22, dial);

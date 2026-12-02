@@ -71,15 +71,20 @@ static GPoint polar(int16_t radius, int32_t angle) {
 }
 
 /* graphics_draw_circle leaves gaps at 1-bit, so the ring is a closed run of
- * short chords. At 3 degrees a chord is about 3px on the reference dial. */
+ * short chords. The real-watch pass wanted a heavier line: two concentric
+ * rings give a 2px stroke. At 3 degrees a chord is about 3px on the reference
+ * dial. */
 static void draw_ring(GContext *ctx) {
   const int16_t segments = 120;
-  GPoint prev = polar(s_m.r, 0);
-  for (int16_t i = 1; i <= segments; i++) {
-    const int32_t angle = (int32_t)(i % segments) * TRIG_MAX_ANGLE / segments;
-    const GPoint p = polar(s_m.r, angle);
-    graphics_draw_line(ctx, prev, p);
-    prev = p;
+  for (int16_t width = 0; width < 2; width++) {
+    const int16_t radius = (int16_t)(s_m.r - width);
+    GPoint prev = polar(radius, 0);
+    for (int16_t i = 1; i <= segments; i++) {
+      const int32_t angle = (int32_t)(i % segments) * TRIG_MAX_ANGLE / segments;
+      const GPoint p = polar(radius, angle);
+      graphics_draw_line(ctx, prev, p);
+      prev = p;
+    }
   }
 }
 
@@ -178,12 +183,21 @@ static void draw_dial(GContext *ctx) {
   draw_ring(ctx);
 
   for (int i = 1; i < 12; i++) {
-    if (i == 3) continue; /* the date window lives at 3 */
     const int16_t inner =
         (i == 6 || i == 9) ? s_m.tick_long_inner : s_m.tick_inner;
     const int32_t angle = i * (TRIG_MAX_ANGLE / 12);
-    graphics_draw_line(ctx, polar(s_m.r - inner, angle),
-                       polar(s_m.r - s_m.tick_outer, angle));
+    const GPoint a = polar(s_m.r - inner, angle);
+    const GPoint b = polar(s_m.r - s_m.tick_outer, angle);
+
+    /* Two parallel 1px lines make a 2px tick. A stroke width of 2 is rounded
+     * to 3 by the graphics primitives, which is too heavy for a 4px mark. */
+    const int16_t dx =
+        (int16_t)div_round(cos_lookup(angle), TRIG_MAX_RATIO + 1);
+    const int16_t dy =
+        (int16_t)div_round(sin_lookup(angle), TRIG_MAX_RATIO + 1);
+    graphics_draw_line(ctx, a, b);
+    graphics_draw_line(ctx, GPoint((int16_t)(a.x + dx), (int16_t)(a.y + dy)),
+                       GPoint((int16_t)(b.x + dx), (int16_t)(b.y + dy)));
   }
 
   draw_triangle(ctx);

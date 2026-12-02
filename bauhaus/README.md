@@ -9,7 +9,7 @@ A quiet instrument dial for Pebble, built from the watch's own primitives.
   <img src="images/style-below.png" height="170" alt="Date below">
 </p>
 
-A white dial, a thin black ring, ten ticks and a triangle at 12, plain baton
+A white dial, a thin black ring, eleven ticks and a triangle at 12, plain baton
 hands, and a date. No numerals on the dial, no logo, no second hand, no
 animation.
 

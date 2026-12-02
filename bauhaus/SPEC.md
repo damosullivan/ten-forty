@@ -30,23 +30,29 @@ vocabulary and draws it.
 ## The face
 
 - **Dial:** 120px diameter on the 144x168 reference, centred; scale with screen
-  width. 1px ring.
-- **Marks:** twelve 1x4px ticks; 6 and 9 slightly longer; a 7x7px filled
-  triangle at 12; no tick at 3, where the date window sits.
-- **Hands:** hour 30px x 3px, minute 48px x 2px, plain batons with rounded ends;
+  width. 2px ring.
+- **Marks:** eleven 2x4px ticks; 6 and 9 slightly longer; a 7x7px filled
+  triangle at 12; the 3 o'clock tick sits outside the date window, between the
+  window and the ring.
+- **Hands:** hour 30px x 4px, minute 48px x 3px, plain batons with rounded ends;
   a 4px centre cap. The mockup is at 10:10. No second hand.
 - **Date:** a 22x14px black square at 3 o'clock, the day number reversed out in
-  the system font at about 10px. No weekday.
-- **Colour:** black on white, or inverted. An optional single red date window on
-  colour screens; never required.
+  the system font at about 10px. No weekday. One alternative style puts
+  `TUE 16` below the dial instead.
+- **Styles:** black date; red date on colour screens (black on 1-bit);
+  inverted; date below. One setting selects one. Black on white is the default.
 - **Motion:** none. The minute hand jumps once a minute; the hour hand moves in
   half-degree steps. No timer between minutes.
 - **Type:** system font for the date only. The dial has no text.
 
+Refined after real-watch testing (2026-12-02): the ring and ticks went from 1px
+to 2px, the hands from 3/2 to 4/3, and the 3 o'clock tick was restored outside
+the date window. The 1px hairlines disappeared on the watch.
+
 ## Platform
 
-- Targets basalt, flint, chalk, emery, gabbro. The vector drawing and system
-  font also make aplite and diorite possible, unlike Ten Forty.
+- Targets all seven: aplite, basalt, flint, chalk, diorite, emery and gabbro.
+  The vector drawing and system font make the 1-bit screens work too.
 - Draw with lines, circles/ellipses, polygons and rectangles. No custom font or
   bitmap resources.
 - Round screens: the dial fills the circle; the date window sits at the wide 3
@@ -70,8 +76,10 @@ page unless the face needs one; one correct face is the starting point.
 
 ## Open questions
 
-- Date window at 3 vs. date below the dial. Default: 3.
-- Light/dark: a setting, or two builds? Default: light dial.
-- A second hand: no, unless it can be done without a per-second timer.
-- The name: "Bauhaus" is descriptive and generic. Check the store listing and
-  trademark use before publishing.
+Resolved in the four-style build:
+
+- Date window at 3 vs. date below: both are styles; 3 is the default.
+- Light/dark: both; plus red on colour screens.
+- A second hand: no.
+- The name: checked; the store already has a “Bauhaus” watchface. The name is
+  kept deliberately; the project notes record the fallback.
