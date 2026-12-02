@@ -39,10 +39,17 @@ The settings page is on the phone; the watch owns the value.
 
 ## The quiz
 
+![Quiz mode](images/quiz.png)
+
 **Double-tap the watch** and it shows a random reading at the current stage.
 Ask “what’s this time telling us?” It holds for 45 seconds, then returns to the
 real time; a single tap dismisses it early. The random reading is a real
 landmark at the stage she is on, and never the time already on screen.
+
+The whole face **inverts** — white ink on black — so a glance cannot mistake
+the question for the real time. It adds no border, badge or word; the layout
+and the reading are unchanged, only the ink and paper swap. The inversion also
+works on the round and 1-bit screens, where a frame would not.
 
 There is no touchscreen involved: the Pebble’s accelerometer detects the two
 knocks through the firmware’s tap service. It is event-driven and low-power, so

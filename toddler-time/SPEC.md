@@ -67,6 +67,13 @@ readings all day, so a child can learn those by memory. A random reading tests
 the grammar — the hour, the fraction and the side — and lets the parent ask the
 second question: “what would we be doing at half past seven?”
 
+The whole face **inverts** while the quiz is showing: white ink on a black
+field. It is the strongest mode signal that adds no element at all. A border
+would become a ring on a round screen and read as a dial; a badge is easy to
+miss at a glance and means nothing to a pre-reader. Inversion keeps the layout
+and the reading identical, works on every shape and every 1-bit screen, and
+makes the return to the real time visible as the screen flips back.
+
 No touchscreen: the Pebble’s accelerometer runs the firmware’s tap service,
 which reports a sharp knock. Two events inside 400ms open the quiz. The service
 is low-power and event-driven, not raw sampling.

@@ -99,11 +99,11 @@ static void draw_ring(GContext *ctx, GPoint centre, int16_t radius) {
  * "past"; for "to" it ends at 12, so the wedge sits on the side the minutes
  * are on. */
 static void draw_pie(GContext *ctx, int16_t cx, int16_t cy, int16_t diameter,
-                     int num, int den, bool to) {
+                     int num, int den, bool to, GColor ink) {
   const GPoint centre = GPoint(cx, cy);
   const int16_t radius = (int16_t)(diameter / 2);
-  graphics_context_set_stroke_color(ctx, GColorBlack);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_context_set_stroke_color(ctx, ink);
+  graphics_context_set_fill_color(ctx, ink);
   draw_ring(ctx, centre, radius);
 
   const int32_t span = (int32_t)TRIG_MAX_ANGLE * num / den;
@@ -134,21 +134,21 @@ static void draw_ink(GContext *ctx, const char *text, GFont font, int16_t cx,
 }
 
 static void draw_big(GContext *ctx, const TtLayout *l,
-                     const char *hour_text) {
-  graphics_context_set_text_color(ctx, GColorBlack);
+                     const char *hour_text, GColor ink) {
+  graphics_context_set_text_color(ctx, ink);
   draw_ink(ctx, hour_text, s_big_font, l->cx, l->hour_cy,
            tt_lift(s_metrics.big_px));
 }
 
 static void draw_small(GContext *ctx, const TtLayout *l,
-                       const TtReading *reading) {
-  graphics_context_set_text_color(ctx, GColorBlack);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+                       const TtReading *reading, GColor ink) {
+  graphics_context_set_text_color(ctx, ink);
+  graphics_context_set_fill_color(ctx, ink);
 
   switch (reading->symbol) {
     case TT_PIE:
       draw_pie(ctx, l->cx, l->small_cy, s_metrics.pie_d, reading->num,
-               reading->den, reading->side == TT_SIDE_ABOVE);
+               reading->den, reading->side == TT_SIDE_ABOVE, ink);
       break;
 
     case TT_STACK: {
@@ -200,17 +200,22 @@ static TtRect visible_bounds(void) {
 static void canvas_update(Layer *layer, GContext *ctx) {
   const GRect bounds = layer_get_bounds(layer);
   graphics_context_set_antialiased(ctx, false);
-  graphics_context_set_fill_color(ctx, GColorWhite);
+
+  /* Quiz mode is the inverse face: no extra element, just ink and paper
+   * swapped, so a glance cannot mistake the question for the time. */
+  const GColor bg = s_quiz ? GColorBlack : GColorWhite;
+  const GColor ink = s_quiz ? GColorWhite : GColorBlack;
+  graphics_context_set_fill_color(ctx, bg);
   graphics_fill_rect(ctx, bounds, 0, GCornerNone);
-  graphics_context_set_text_color(ctx, GColorBlack);
-  graphics_context_set_stroke_color(ctx, GColorBlack);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_context_set_text_color(ctx, ink);
+  graphics_context_set_stroke_color(ctx, ink);
+  graphics_context_set_fill_color(ctx, ink);
 
   const TtReading *reading = s_quiz ? &s_quiz_reading : &s_reading;
   const char *hour_text = s_quiz ? s_quiz_hour_text : s_hour_text;
   const TtLayout l = tt_layout(*reading, visible_bounds(), s_metrics);
-  draw_big(ctx, &l, hour_text);
-  draw_small(ctx, &l, reading);
+  draw_big(ctx, &l, hour_text, ink);
+  draw_small(ctx, &l, reading, ink);
 }
 
 /* -------------------------------------------------------------- lifecycle */

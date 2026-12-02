@@ -112,6 +112,11 @@ changes, re-measure with a screenshot rather than trusting the number.
 - `start_quiz` picks a random real hour and a random landmark at the current
   stage, re-rolling up to 8 times if it matches the real reading. It reuses
   `tt_reading`, so the quiz is always inside the stage.
+- **Quiz mode inverts the face.** `canvas_update` picks `GColorBlack` paper and
+  `GColorWhite` ink while `s_quiz`; `draw_pie` takes the ink colour so the ring
+  and sector invert too. There is no border, badge or extra element: the
+  layout and the reading are untouched, and the flip itself is the signal.
+  This is also why the mode works on the round and 1-bit screens.
 - A one-shot `app_timer` clears it after 45 seconds. The timer is cancelled on
   dismiss and on unload.
 - `rand()` is seeded from `time(NULL)` in `window_load`.
