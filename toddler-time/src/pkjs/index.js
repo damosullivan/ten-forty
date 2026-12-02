@@ -10,7 +10,7 @@
  * real value.
  */
 
-var CONFIG_URL = 'https://damosullivan.github.io/pebble/toddler-time/config.html?v=1';
+var CONFIG_URL = 'https://damosullivan.github.io/pebble/toddler-time/config.html?v=2';
 
 /* Mirrors DEFAULT_OPTS in scripts/config-page.js. The watch sends its stage on
  * launch, so this only matters before it has said anything. */

@@ -7,6 +7,7 @@
  * minute; no animation.
  */
 #include <pebble.h>
+#include <stdlib.h>
 
 #include "stage.h"
 #include "geometry.h"
@@ -34,6 +35,11 @@
 
 #define STAGE_KEY 1
 
+/* Double tap within this window opens the quiz. A single tap while the quiz
+ * is showing dismisses it; the timeout is the safety net. */
+#define DOUBLE_TAP_MS 400
+#define QUIZ_TIMEOUT_MS 45000
+
 static Window *s_window;
 static Layer *s_canvas;
 
@@ -46,6 +52,16 @@ static int s_hour;
 static int s_minute;
 static TtReading s_reading;
 static char s_hour_text[4];
+
+/* Quiz mode: a random reading at the current stage, in the same grammar. */
+static bool s_quiz;
+static TtReading s_quiz_reading;
+static char s_quiz_hour_text[4];
+static AppTimer *s_quiz_timer;
+
+/* Double-tap detector. The tap service reports one event per knock. */
+static int s_tap_count;
+static AppTimer *s_tap_timer;
 
 /* ------------------------------------------------------------------ maths */
 
@@ -117,27 +133,29 @@ static void draw_ink(GContext *ctx, const char *text, GFont font, int16_t cx,
                      GTextAlignmentCenter, NULL);
 }
 
-static void draw_big(GContext *ctx, const TtLayout *l) {
+static void draw_big(GContext *ctx, const TtLayout *l,
+                     const char *hour_text) {
   graphics_context_set_text_color(ctx, GColorBlack);
-  draw_ink(ctx, s_hour_text, s_big_font, l->cx, l->hour_cy,
+  draw_ink(ctx, hour_text, s_big_font, l->cx, l->hour_cy,
            tt_lift(s_metrics.big_px));
 }
 
-static void draw_small(GContext *ctx, const TtLayout *l) {
+static void draw_small(GContext *ctx, const TtLayout *l,
+                       const TtReading *reading) {
   graphics_context_set_text_color(ctx, GColorBlack);
   graphics_context_set_fill_color(ctx, GColorBlack);
 
-  switch (s_reading.symbol) {
+  switch (reading->symbol) {
     case TT_PIE:
-      draw_pie(ctx, l->cx, l->small_cy, s_metrics.pie_d, s_reading.num,
-               s_reading.den, s_reading.side == TT_SIDE_ABOVE);
+      draw_pie(ctx, l->cx, l->small_cy, s_metrics.pie_d, reading->num,
+               reading->den, reading->side == TT_SIDE_ABOVE);
       break;
 
     case TT_STACK: {
       char num[4];
       char den[4];
-      snprintf(num, sizeof(num), "%d", s_reading.num);
-      snprintf(den, sizeof(den), "%d", s_reading.den);
+      snprintf(num, sizeof(num), "%d", reading->num);
+      snprintf(den, sizeof(den), "%d", reading->den);
       const int16_t lift = tt_lift(s_metrics.small_px);
       draw_ink(ctx, num, s_small_font, l->cx,
                tt_stack_num_cy(l->small_cy, s_metrics), lift);
@@ -156,7 +174,7 @@ static void draw_small(GContext *ctx, const TtLayout *l) {
 
     case TT_NUMBER: {
       char buf[4];
-      snprintf(buf, sizeof(buf), "%d", s_reading.value);
+      snprintf(buf, sizeof(buf), "%d", reading->value);
       draw_ink(ctx, buf, s_small_font, l->cx, l->small_cy,
                tt_lift(s_metrics.small_px));
       break;
@@ -188,9 +206,11 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   graphics_context_set_stroke_color(ctx, GColorBlack);
   graphics_context_set_fill_color(ctx, GColorBlack);
 
-  const TtLayout l = tt_layout(s_reading, visible_bounds(), s_metrics);
-  draw_big(ctx, &l);
-  draw_small(ctx, &l);
+  const TtReading *reading = s_quiz ? &s_quiz_reading : &s_reading;
+  const char *hour_text = s_quiz ? s_quiz_hour_text : s_hour_text;
+  const TtLayout l = tt_layout(*reading, visible_bounds(), s_metrics);
+  draw_big(ctx, &l, hour_text);
+  draw_small(ctx, &l, reading);
 }
 
 /* -------------------------------------------------------------- lifecycle */
@@ -212,6 +232,78 @@ static void tick_handler(struct tm *t, TimeUnits units_changed) {
   layer_mark_dirty(s_canvas);
 }
 
+/* ---------------------------------------------------------------- quiz mode */
+
+static void stop_quiz(void) {
+  s_quiz = false;
+  if (s_quiz_timer) {
+    app_timer_cancel(s_quiz_timer);
+    s_quiz_timer = NULL;
+  }
+  layer_mark_dirty(s_canvas);
+}
+
+static void quiz_timeout(void *data) {
+  (void)data;
+  s_quiz_timer = NULL;
+  s_quiz = false;
+  layer_mark_dirty(s_canvas);
+}
+
+static void start_quiz(void) {
+  const int step = tt_step(s_stage);
+  const int slots = 60 / step;
+  TtReading r = s_reading;
+
+  /* A landmark at the current stage, never the real reading itself. */
+  for (int tries = 0; tries < 8; tries++) {
+    const int hour = rand() % 24;
+    const int minute = (rand() % slots) * step;
+    r = tt_reading(hour, minute, s_stage);
+    if (!tt_same_reading(&r, &s_reading)) break;
+  }
+
+  s_quiz_reading = r;
+  snprintf(s_quiz_hour_text, sizeof(s_quiz_hour_text), "%d", r.hour);
+  s_quiz = true;
+
+  if (s_quiz_timer) app_timer_cancel(s_quiz_timer);
+  s_quiz_timer = app_timer_register(QUIZ_TIMEOUT_MS, quiz_timeout, NULL);
+  layer_mark_dirty(s_canvas);
+}
+
+/* The tap service is the accelerometer's low-power tap detector, not raw
+ * sampling. It reports one event per physical knock: two within DOUBLE_TAP_MS
+ * open the quiz. A single tap while it is showing dismisses it. */
+static void tap_reset(void *data) {
+  (void)data;
+  s_tap_timer = NULL;
+  s_tap_count = 0;
+}
+
+static void tap_handler(AccelAxisType axis, int32_t direction) {
+  (void)axis;
+  (void)direction;
+
+  if (s_quiz) {
+    stop_quiz();
+    return;
+  }
+
+  s_tap_count++;
+  if (s_tap_count == 1) {
+    if (s_tap_timer) app_timer_cancel(s_tap_timer);
+    s_tap_timer = app_timer_register(DOUBLE_TAP_MS, tap_reset, NULL);
+  } else {
+    if (s_tap_timer) {
+      app_timer_cancel(s_tap_timer);
+      s_tap_timer = NULL;
+    }
+    s_tap_count = 0;
+    start_quiz();
+  }
+}
+
 static TtStage load_stage(void) {
 #if TT_STAGE_OVERRIDE >= 0
   return (TtStage)TT_STAGE_OVERRIDE;
@@ -225,6 +317,19 @@ static TtStage load_stage(void) {
 
 static void inbox_received(DictionaryIterator *it, void *context) {
   (void)context;
+
+  /* Dev key: 1 opens a quiz, 0 dismisses it. The phone never sends it; it is
+   * how the emulator exercises the mode without a tap. */
+  Tuple *test = dict_find(it, MESSAGE_KEY_Test);
+  if (test) {
+    if (test->value->int32) {
+      start_quiz();
+    } else {
+      stop_quiz();
+    }
+    return;
+  }
+
   Tuple *t = dict_find(it, MESSAGE_KEY_Stage);
   if (!t) return;
 
@@ -271,6 +376,7 @@ static void window_load(Window *window) {
 
   s_stage = load_stage();
   time_t now = time(NULL);
+  srand((unsigned)now);
   update_time(localtime(&now));
 
   app_message_register_inbox_received(inbox_received);
@@ -283,6 +389,7 @@ static void window_load(Window *window) {
       (UnobstructedAreaHandlers){.change = unobstructed_change}, NULL);
 #endif
 
+  accel_tap_service_subscribe(tap_handler);
   tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
   layer_mark_dirty(s_canvas);
 }
@@ -290,6 +397,9 @@ static void window_load(Window *window) {
 static void window_unload(Window *window) {
   (void)window;
   tick_timer_service_unsubscribe();
+  accel_tap_service_unsubscribe();
+  if (s_tap_timer) app_timer_cancel(s_tap_timer);
+  if (s_quiz_timer) app_timer_cancel(s_quiz_timer);
 #if defined(_PBL_API_EXISTS_unobstructed_area_service_subscribe)
   unobstructed_area_service_unsubscribe();
 #endif

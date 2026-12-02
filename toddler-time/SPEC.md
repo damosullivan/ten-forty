@@ -54,6 +54,23 @@ not happened. The price is that a reading is stale for the rest of its step;
 at the half-hour stage, 3:50 still says “half past three”. That is the coarse
 level doing its job, and the parent supplies “nearly four”.
 
+## Quiz mode
+
+The face is also a flashcard. **Double-tap the watch** and it shows a random
+reading at the current stage: a random hour and a random landmark, never the
+real reading itself. The parent asks “what’s this time telling us?” and the
+child reads it. A single tap dismisses it; after 45 seconds it reverts on its
+own, so a forgotten quiz never leaves a wrong time on the wrist.
+
+The randomness is the point. The real time repeats the same handful of
+readings all day, so a child can learn those by memory. A random reading tests
+the grammar — the hour, the fraction and the side — and lets the parent ask the
+second question: “what would we be doing at half past seven?”
+
+No touchscreen: the Pebble’s accelerometer runs the firmware’s tap service,
+which reports a sharp knock. Two events inside 400ms open the quiz. The service
+is low-power and event-driven, not raw sampling.
+
 ## Layout
 
 The hour’s ink is pinned to the centre of the visible area. The small mark

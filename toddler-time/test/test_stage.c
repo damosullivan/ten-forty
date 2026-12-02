@@ -124,6 +124,22 @@ int main(void) {
   r = tt_reading(3, 45, STAGE_QUARTER_SPOKEN);
   expect(&r, 4, TT_STACK, TT_SIDE_ABOVE, 1, 4, 0, "3:45 is quarter to");
 
+  /* The quiz must be able to tell two readings apart. */
+  TtReading a = tt_reading(3, 45, STAGE_QUARTER_SPOKEN);
+  TtReading b = a;
+  check(tt_same_reading(&a, &b), "identical readings compare equal");
+  b.side = TT_SIDE_BELOW;
+  check(!tt_same_reading(&a, &b), "the side matters");
+  b = a;
+  b.hour = 5;
+  check(!tt_same_reading(&a, &b), "the hour matters");
+  b = a;
+  b.symbol = TT_NUMBER;
+  b.num = 0;
+  b.den = 0;
+  b.value = 5;
+  check(!tt_same_reading(&a, &b), "the symbol matters");
+
   if (s_failures) {
     printf("%d failure(s)\n", s_failures);
     return 1;

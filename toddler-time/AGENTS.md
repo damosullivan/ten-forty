@@ -105,11 +105,29 @@ came out 46px tall with its centre at 84.5px (the screen centre is 84). The pie
 was 29px at rows 110–138, exactly the nominal gap. If the font or a size
 changes, re-measure with a screenshot rather than trusting the number.
 
+## Quiz mode
+
+- `tap_handler` subscribes to the firmware tap service. A second event within
+  400ms opens a quiz; a single tap while the quiz is showing dismisses it.
+- `start_quiz` picks a random real hour and a random landmark at the current
+  stage, re-rolling up to 8 times if it matches the real reading. It reuses
+  `tt_reading`, so the quiz is always inside the stage.
+- A one-shot `app_timer` clears it after 45 seconds. The timer is cancelled on
+  dismiss and on unload.
+- `rand()` is seeded from `time(NULL)` in `window_load`.
+- The emulator cannot inject a tap (`emu-accel` only tilts or feeds raw data),
+  so the dev message key **Test** (10001) starts a quiz with `1` and dismisses
+  it with `0`. It is not on the settings page.
+- If a real watch reports one physical knock as two events, raise the required
+  count in `tap_handler`; the double-tap window is the only guard against
+  accidental triggers.
+
 ## Settings
 
 | Setting | Id | Values | Default |
 |---|---|---|---|
 | Stage | 10000 | 0 half, 1 quarters clock, 2 quarters to/past, 3 ten, 4 five | 0 |
+| Test | 10001 | 1 quiz, 0 dismiss | dev only |
 
 - Persist key **1**.
 - `TT_STAGE_OVERRIDE` in `variant.h` pins a stage at build time for

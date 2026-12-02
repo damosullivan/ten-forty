@@ -16,7 +16,8 @@ project, built and published from its own directory:
 - `porthole/` — the clock with no dial: two round windows riding invisible
   orbits. Prototype at 0.1.0, unpublished.
 - `toddler-time/` — the first clock: the hour big, the minutes as a fraction,
-  five stages from half hours to five minutes. Prototype at 0.1.0, unpublished.
+  five stages from half hours to five minutes, and a double-tap quiz.
+  Prototype at 0.1.0, unpublished.
 
 The repo does not give Pebble a workspace: `pebble build` still runs inside one
 project directory. The repo shares the context, not the build system.

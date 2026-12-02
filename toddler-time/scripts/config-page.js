@@ -86,6 +86,7 @@ function buildConfigHtml() {
          '<p>The hour is big. The small mark is how far from it: above for ' +
          '&ldquo;to&rdquo;, below for &ldquo;past&rdquo;. Move up a stage as ' +
          'she grows.</p>' +
+         '<p>Double-tap the watch for a random time to ask about.</p>' +
          body +
          '<button id="save">Save</button>' +
          '<script>' + js + '<\/script></body></html>\n';

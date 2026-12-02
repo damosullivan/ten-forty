@@ -27,7 +27,8 @@
       "watchface": true
     },
     "messageKeys": [
-      "Stage"
+      "Stage",
+      "Test"
     ],
     "resources": {
       "media": [

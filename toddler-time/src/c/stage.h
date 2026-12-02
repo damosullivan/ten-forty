@@ -75,6 +75,12 @@ static inline bool tt_spoken(TtStage stage) {
   return stage >= STAGE_QUARTER_SPOKEN;
 }
 
+static inline bool tt_same_reading(const TtReading *a, const TtReading *b) {
+  return a->hour == b->hour && a->symbol == b->symbol &&
+         a->side == b->side && a->num == b->num && a->den == b->den &&
+         a->value == b->value;
+}
+
 static inline TtReading tt_reading(int hour24, int minute, TtStage stage) {
   TtReading r = {0};
   const int step = tt_step(stage);
