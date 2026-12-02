@@ -61,6 +61,6 @@ pebble publish \
   --name "Bauhaus" \
   --version 1.0.0 \
   --description "<the paragraph above>" \
-  --source "https://github.com/damosullivan/pebble" \
+  --source "https://github.com/damosullivan/ten-forty" \
   --screenshots screenshots/*_1.0.0_*.png
 ```
