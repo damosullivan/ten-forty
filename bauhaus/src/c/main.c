@@ -9,13 +9,50 @@
 
 #include "geometry.h"
 
+#define PERSIST_STYLE 1
+
+typedef enum {
+  STYLE_BLACK = 0,
+  STYLE_RED = 1,
+  STYLE_INVERTED = 2,
+  STYLE_BELOW = 3,
+  STYLE_COUNT = 4,
+} BauhausStyle;
+
+static const char *const WEEKDAYS[] = {"SUN", "MON", "TUE", "WED",
+                                       "THU", "FRI", "SAT"};
+
 static Window *s_window;
 static Layer *s_canvas;
 
 static BhMetrics s_m;
+static uint8_t s_style;
 static int s_hour;
 static int s_minute;
 static char s_date_text[4];
+static char s_below_text[12];
+
+/* ------------------------------------------------------------------ colour */
+
+static GColor bg_color(void) {
+  return s_style == STYLE_INVERTED ? GColorBlack : GColorWhite;
+}
+
+static GColor ink_color(void) {
+  return s_style == STYLE_INVERTED ? GColorWhite : GColorBlack;
+}
+
+static GColor date_bg_color(void) {
+  if (s_style == STYLE_INVERTED) return GColorWhite;
+#if defined(PBL_COLOR)
+  if (s_style == STYLE_RED) return GColorDarkCandyAppleRed;
+#endif
+  return GColorBlack;
+}
+
+static GColor date_ink_color(void) {
+  return s_style == STYLE_INVERTED ? GColorBlack : GColorWhite;
+}
 
 /* ------------------------------------------------------------------ maths */
 
@@ -161,13 +198,13 @@ static GFont date_font(int16_t dial) {
 static void draw_date_window(GContext *ctx) {
   const GRect win = GRect(s_m.cx + s_m.date_right - s_m.date_w,
                           s_m.cy - s_m.date_h / 2, s_m.date_w, s_m.date_h);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_context_set_fill_color(ctx, date_bg_color());
   graphics_fill_rect(ctx, win, 0, GCornerNone);
 }
 
-/* Drawn after the hands. The black window already swallows the hand; putting
- * the digits on top of that means the day number is never obscured, which is
- * the one thing the window exists for. */
+/* Drawn after the hands. The window already swallows the hand; putting the
+ * digits on top of that means the day number is never obscured, which is the
+ * one thing the window exists for. */
 static void draw_date_digits(GContext *ctx) {
   const GRect win = GRect(s_m.cx + s_m.date_right - s_m.date_w,
                           s_m.cy - s_m.date_h / 2, s_m.date_w, s_m.date_h);
@@ -182,8 +219,24 @@ static void draw_date_digits(GContext *ctx) {
   const GRect box = GRect(win.origin.x + (win.size.w - ink.w) / 2,
                           win.origin.y + (win.size.h - ink.h) / 2 - 3,
                           ink.w, ink.h);
-  graphics_context_set_text_color(ctx, GColorWhite);
+  graphics_context_set_text_color(ctx, date_ink_color());
   graphics_draw_text(ctx, s_date_text, font, box, GTextOverflowModeFill,
+                     GTextAlignmentCenter, NULL);
+}
+
+/* The fourth style has no window: the weekday and day sit under the dial, in
+ * the strip the geometry reserved. */
+static void draw_date_below(GContext *ctx) {
+  GFont font = date_font(s_m.dial);
+  const GRect probe = GRect(0, 0, s_m.screen_w, 64);
+  const GSize ink = graphics_text_layout_get_content_size(
+      s_below_text, font, probe, GTextOverflowModeFill, GTextAlignmentCenter);
+  const int16_t strip_top = (int16_t)(s_m.cy + s_m.r + s_m.date_gap);
+  const GRect box = GRect(
+      s_m.cx - ink.w / 2,
+      strip_top + (s_m.date_line_h - ink.h) / 2 - 3, ink.w, ink.h);
+  graphics_context_set_text_color(ctx, ink_color());
+  graphics_draw_text(ctx, s_below_text, font, box, GTextOverflowModeFill,
                      GTextAlignmentCenter, NULL);
 }
 
@@ -200,17 +253,22 @@ static BhRect visible_bounds(void) {
 static void canvas_update(Layer *layer, GContext *ctx) {
   const GRect bounds = layer_get_bounds(layer);
   graphics_context_set_antialiased(ctx, false);
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  graphics_context_set_fill_color(ctx, bg_color());
   graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
-  s_m = bh_metrics(bounds.size.w, bounds.size.h, visible_bounds());
-  graphics_context_set_stroke_color(ctx, GColorBlack);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  s_m = bh_metrics(bounds.size.w, bounds.size.h, visible_bounds(),
+                   s_style == STYLE_BELOW, PBL_IF_ROUND_ELSE(true, false));
+  graphics_context_set_stroke_color(ctx, ink_color());
+  graphics_context_set_fill_color(ctx, ink_color());
 
   draw_dial(ctx);
-  if (s_m.date_shown && s_date_text[0]) {
+  if (s_m.date_shown && s_date_text[0] && s_style != STYLE_BELOW) {
     draw_date_window(ctx);
   }
+
+  /* The window sets the fill colour; put the ink back before the hand caps and
+   * the centre dot, or a red window turns them red too. */
+  graphics_context_set_fill_color(ctx, ink_color());
 
   const int32_t min_angle = (int32_t)s_minute * TRIG_MAX_ANGLE / 60;
   const int32_t hour_angle =
@@ -221,7 +279,11 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   draw_hand(ctx, s_m.min_len, s_m.min_w, min_angle);
 
   if (s_m.date_shown && s_date_text[0]) {
-    draw_date_digits(ctx);
+    if (s_style == STYLE_BELOW) {
+      draw_date_below(ctx);
+    } else {
+      draw_date_digits(ctx);
+    }
   }
 
   graphics_fill_circle(ctx, GPoint(s_m.cx, s_m.cy), s_m.cap_d / 2);
@@ -233,12 +295,49 @@ static void update_time(struct tm *t) {
   s_hour = t->tm_hour;
   s_minute = t->tm_min;
   snprintf(s_date_text, sizeof(s_date_text), "%d", t->tm_mday);
+  snprintf(s_below_text, sizeof(s_below_text), "%s %d",
+           WEEKDAYS[t->tm_wday % 7], t->tm_mday);
 }
 
 static void tick_handler(struct tm *t, TimeUnits units_changed) {
   (void)units_changed;
   update_time(t);
   layer_mark_dirty(s_canvas);
+}
+
+/* ----------------------------------------------------------------- settings */
+
+static void apply_style(void) {
+  window_set_background_color(s_window, bg_color());
+  layer_mark_dirty(s_canvas);
+}
+
+static void inbox_received(DictionaryIterator *it, void *context) {
+  (void)context;
+  Tuple *t = dict_find(it, MESSAGE_KEY_Style);
+  if (!t) return;
+
+  const int32_t v = t->value->int32;
+  if (v < 0 || v >= STYLE_COUNT) return;
+
+  persist_write_int(PERSIST_STYLE, v);
+  if ((uint8_t)v == s_style) return;
+  s_style = (uint8_t)v;
+  apply_style();
+}
+
+static void inbox_dropped(AppMessageResult reason, void *context) {
+  (void)context;
+  APP_LOG(APP_LOG_LEVEL_ERROR, "inbox dropped: %d", (int)reason);
+}
+
+/* The watch owns the setting. Push the stored style on launch so the phone
+ * opens the config page on the real value; the phone only sends on save. */
+static void send_style_to_phone(void) {
+  DictionaryIterator *it;
+  if (app_message_outbox_begin(&it) != APP_MSG_OK) return;
+  dict_write_int32(it, MESSAGE_KEY_Style, s_style);
+  app_message_outbox_send();
 }
 
 #if defined(_PBL_API_EXISTS_unobstructed_area_service_subscribe)
@@ -258,12 +357,17 @@ static void window_load(Window *window) {
   time_t now = time(NULL);
   update_time(localtime(&now));
 
+  app_message_register_inbox_received(inbox_received);
+  app_message_register_inbox_dropped(inbox_dropped);
+  app_message_open(64, 64);
+
 #if defined(_PBL_API_EXISTS_unobstructed_area_service_subscribe)
   unobstructed_area_service_subscribe(
       (UnobstructedAreaHandlers){.change = unobstructed_change}, NULL);
 #endif
 
   tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
+  send_style_to_phone();
   layer_mark_dirty(s_canvas);
 }
 
@@ -278,8 +382,13 @@ static void window_unload(Window *window) {
 }
 
 int main(void) {
+  s_style = persist_exists(PERSIST_STYLE)
+                ? (uint8_t)persist_read_int(PERSIST_STYLE)
+                : STYLE_BLACK;
+  if (s_style >= STYLE_COUNT) s_style = STYLE_BLACK;
+
   s_window = window_create();
-  window_set_background_color(s_window, GColorWhite);
+  window_set_background_color(s_window, bg_color());
   window_set_window_handlers(
       s_window, (WindowHandlers){.load = window_load, .unload = window_unload});
   window_stack_push(s_window, true);

@@ -29,7 +29,8 @@ project directory. The repo shares the context, not the build system.
 ├── scripts/build-all.sh
 ├── docs/                  GitHub Pages root
 │   ├── .nojekyll
-│   └── ten-forty/config.html
+│   ├── ten-forty/config.html
+│   └── bauhaus/config.html
 ├── ten-forty/             the text clock (full Pebble project)
 ├── bauhaus/               the instrument dial (full Pebble project)
 ├── porthole/              the two-window clock (prototype, full project)

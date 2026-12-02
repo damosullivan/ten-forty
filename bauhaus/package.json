@@ -1,7 +1,7 @@
 {
   "name": "bauhaus",
   "author": "Damien",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -11,6 +11,7 @@
     "displayName": "Bauhaus",
     "uuid": "93c8b851-8d18-4fbf-8050-a6efb9c1023f",
     "sdkVersion": "3",
+    "enableMultiJS": true,
     "targetPlatforms": [
       "aplite",
       "basalt",
@@ -20,10 +21,15 @@
       "flint",
       "gabbro"
     ],
-    "capabilities": [],
+    "capabilities": [
+      "configurable"
+    ],
     "watchapp": {
       "watchface": true
     },
+    "messageKeys": [
+      "Style"
+    ],
     "resources": {
       "media": [
         {
@@ -35,5 +41,5 @@
       ]
     }
   },
-  "description": "A quiet instrument dial for Pebble: a white dial, a thin black ring, baton hands and a black date window at 3. Drawn from vector primitives and the system font, with no second hand and no settings."
+  "description": "A quiet instrument dial for Pebble: a white dial, a thin black ring, baton hands and a date window. Four styles: black date, red date, inverted, and the date below the dial. Drawn from vector primitives and the system font, with no second hand."
 }

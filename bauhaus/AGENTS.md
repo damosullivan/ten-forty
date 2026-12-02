@@ -1,44 +1,55 @@
 # Bauhaus — agent notes
 
-Context for anyone picking this up cold. Built 2026-11-16 from `SPEC.md`.
+Context for anyone picking this up cold. Built 2026-11-16 from `SPEC.md`; the
+four styles and settings page were added 2026-12-02.
 
 ## What this is
 
 A vector instrument dial for Pebble. A white dial, a 1px black ring, ten ticks
-and a 7x7 triangle at 12, two baton hands, and a black date window at 3 with
-the day number reversed out in the system font. No numerals on the dial, no
-logo, no second hand, no animation, no settings.
+and a 7x7 triangle at 12, two baton hands, and a date. No numerals on the dial,
+no logo, no second hand, no animation.
 
-Targets **aplite, basalt, flint, chalk, diorite, emery and gabbro**. The face
-is one C file plus a pure-integer geometry header; the only resource is the
-25x25 launcher icon. There is no phone-side JS and no settings page.
+One setting selects one of four styles:
+
+| Value | Style | Date |
+|---|---|---|
+| 0 | Black date | black window at 3, white day number |
+| 1 | Red date | dark red window at 3; black on 1-bit screens |
+| 2 | Inverted | black field, white ink, white window, black number |
+| 3 | Date below | no window; `TUE 16` under the dial; dial shifted up |
+
+Targets **aplite, basalt, flint, chalk, diorite, emery and gabbro**. The face is
+one C file plus a pure-integer geometry header; the only resource is the 25x25
+launcher icon. The phone side is one JS file that opens the hosted settings
+page. There is no AppMessage key other than `Style`.
 
 ## Decisions, and why
 
-- **No settings.** The spec says one correct face is the starting point. Black
-  on white, date at 3, no config page, no AppMessage keys. This is also why
-  there is no `src/pkjs`.
-- **Monochrome only.** The concept sheet's black date window is the default.
-  The optional red window was not used; colour is not load-bearing.
-- **Date at 3, not below the dial.** The spec's default. On the round screens
-  this is the widest point of the circle, so the 22x14 window fits with room.
-- **Quick View drops the date, then shrinks the dial.** The time comes first.
-  The dial is centred in the unobstructed area and reduced only as far as it
-  must be. On a Time the dial goes 120 -> 108; on a Time 2, 166 -> 160; on
-  Round 2 it goes 216 -> 114 because the notification leaves much less room.
-  Chalk reports no obstruction and never changes.
-- **Aplite and diorite are included.** Everything is vectors and the system
-  font, so the 1-bit screens work. Aplite uses 2.7KB of its 24KB RAM.
-- **Antialiasing is off.** The brief treats the 1-bit screen as the medium, and
-  AA-off makes every platform render the same crisp black/white dial. It also
-  removes the grey fringes that would otherwise soften the batons.
+- **Four styles, one selector.** The first build (1.0.0) had no settings. The
+  red date was wanted later; four separate builds or four store listings would
+  be worse than one style value. The four styles come from the concept sheet.
+- **Red is colour-only.** GColorDarkCandyAppleRed on the colour screens; black
+  on aplite/diorite, where red does not exist. The settings page says so.
+- **Inverted is the sheet's dark variant**, not a separate theme axis. The date
+  window goes white with black digits.
+- **Date below follows the sheet's `TUE 16`.** It is the one style that carries
+  a weekday; the other three are day-number only. The sheet is the reason.
+- **Date below moves and shrinks the dial.** On a rectangle the dial moves up
+  and keeps its 120px reference size. On chalk and gabbro it also shrinks so the
+  line clears the narrowing round chord: 140px on chalk, 206px on gabbro.
+- **Quick View drops the date first.** For date-at-3 this is the old behaviour;
+  for date-below it also puts the dial back in the centre of the visible area.
+  Chalk reports no obstruction; aplite has no Quick View API.
+- **Aplite and diorite are included.** Vectors and the system font work on the
+  1-bit screens. Aplite uses 2.7KB of its 24KB RAM.
+- **Antialiasing is off.** Every platform renders the same crisp black/white
+  dial; AA would soften the batons and the 1-bit edges.
 
 ## Geometry
 
 The reference is the concept sheet: a 120px dial on a 144x168 screen. Every
-length scales with the dial: `bh_scale(v) = round(v * dial / 120)`. The dial
-itself is `round(120 * screen_width / 144)`, forced even so the centre lands on
-a pixel.
+length scales with the dial: `bh_scale(v) = round(v * dial / 120)`. The dial is
+`round(120 * screen_width / 144)`, forced even so the centre lands on a pixel.
 
 | Element | 120px reference |
 |---|---|
@@ -61,38 +72,71 @@ a pixel.
 | emery | 200x228 | 166 | 83 | 30x19 | 42/4 | 66/3 | 160 |
 | gabbro | 260x260 | 216 | 108 | 40x25 | 54/5 | 86/4 | 114 |
 
-`test/test_geometry.c` compiles the same header and asserts these relationships
-for every platform and for obstructed heights, so a rounding change cannot
-silently put the window through the ring.
+The date-below style reserves a line under the dial. The dial is reduced only
+if the block (dial + line + gap) would not clear the screen edges; the round
+screens get 14px of total air, the rectangles 8px:
+
+| Platform | Below dial | Line | Gap |
+|---|---|---|---|
+| aplite/basalt/flint/diorite | 120 | 18 | 4 |
+| chalk | 140 | 21 | 5 |
+| emery | 166 | 25 | 6 |
+| gabbro | 206 | 31 | 7 |
+
+`test/test_geometry.c` compiles the same header and asserts every window, the
+dial, the below line and the Quick View shrink for every platform.
+
+## Settings and ids
+
+- **AppMessage key:** `Style`, id **10000**. It is the only key, so the
+  alphabetical assignment is trivial. Read the built
+  `build/js/message_keys.json` rather than hardcoding it in scripts.
+- **Persist key:** 1. Values 0–3, default 0. Hand-allocated; this project is new,
+  so there are no retired keys to avoid.
+- **The watch owns the setting.** It persists the style and pushes it to the
+  phone on launch. The phone mirrors it in localStorage and only sends a value
+  when the user saves the page. Do not push from JS `ready`; that used to
+  overwrite the watch in Ten Forty.
+- **The settings page** is `docs/bauhaus/config.html`, generated by
+  `scripts/config-page.js` and committed. It is four preview cards, one Save
+  button. The current style arrives in the URL fragment; Save returns
+  `{Style:n}` through `pebblejs://close`.
+- **Live URL:** `https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.0`.
+  The GitHub repository is still named **ten-forty**; `/pebble/` is a 404. If
+  the repo is renamed, update `CONFIG_URL` in `src/pkjs/index.js` and the path
+  comment in the generator. Pages caches HTML, so bump the `?v=` when the page
+  changes.
+- **iOS** refuses a `data:` URI in the config webview, which is why the page is
+  hosted as a real file.
 
 ## How the drawing works
 
-The whole face is drawn into one full-screen canvas layer, once at load and
-once a minute (`MINUTE_UNIT` only — no timer between minutes).
+The whole face is drawn into one full-screen canvas layer, once at load and once
+a minute (`MINUTE_UNIT` only — no timer between minutes).
+
+Colour helpers choose the field, ink and date colours from `s_style`. The date
+window sets the fill colour, so the ink fill is restored before the hands; if it
+is not, a red window turns the hand caps and centre dot red too.
 
 Four rasterisation choices are load-bearing:
 
 - **The ring is 120 short chords, not `graphics_draw_circle`.** With AA off,
-  `graphics_draw_circle` leaves gaps at 1-bit. A 3-degree chord is about 3px on
-  the reference dial, so the ring stays smooth.
+  `graphics_draw_circle` leaves gaps at 1-bit.
 - **The hands are scanline-filled quads, not GPath.** `gpath_draw_filled`
-  under-covers a 2px-wide quad, so the minute hand came out thinner than the
-  hour hand and its round tip detached. Drawing parallel 1px lines instead
-  striped the batons at diagonal angles. The quad is filled row by row with a
-  half-open edge rule: counting both boundary rows made a horizontal 2px hand
-  three rows thick.
-- **The triangle is filled row by row.** GPath's boundary handling turned a
-  7x7 triangle into a 5x5 one.
-- **The date digits are drawn after the hands.** The black window swallows the
-  black hand, but at 3:15 the hand would otherwise cut through the white day
-  number. The window goes down before the hands; the digits go on top. At 3:15
-  the hand reads as passing behind the aperture and the number stays whole.
+  under-covers a 2px-wide quad; parallel 1px lines stripe. The half-open edge
+  rule stops a horizontal 2px hand from becoming three rows thick.
+- **The triangle is filled row by row.** GPath turned a 7x7 triangle into 5x5.
+- **The date digits are drawn after the hands.** The window swallows the hand;
+  at 3:15 the number stays whole. The date-below line is drawn last too.
 
 The date font is chosen by dial size: Gothic 14 bold at 120, Gothic 18 bold at
-150/166, Gothic 24 bold at 216. The text box is centred on the window and then
-lifted 3px: the line box is taller than the window and the digits sit low in
-it. That lift was measured on all three sizes. If the font or window changes,
-re-measure the white ink's top and bottom margins before trusting it.
+140/150/166, Gothic 24 bold at 206/216. The window digits are centred and lifted
+3px. The below line is centred in its reserved strip and lifted 3px; if the font
+or strip changes, re-measure the white/black ink margins rather than trusting
+the number.
+
+The date-below string is `UPPERCASE WEEKDAY + day`, e.g. `TUE 16`. The other
+styles format just the day number.
 
 ## Build, run, test
 
@@ -101,55 +145,52 @@ cd bauhaus
 pebble build                         # -> build/bauhaus.pbw, all seven
 pebble install --emulator basalt
 pebble emu-set-time --emulator basalt 10:10:00
+pebble send-app-message --emulator basalt --int 10000=1
 pebble screenshot --no-open --emulator basalt /tmp/out.png
-./test/run.sh                        # host geometry check
-./scripts/capture-screenshots.sh     # store set, exact display size
+./test/run.sh                        # geometry + config-page drift
+node scripts/config-page.js --write  # after changing the page
+./scripts/capture-screenshots.sh     # 1.1.0 store set, exact display size
 ../scripts/build-all.sh              # every face in the monorepo
 ```
 
-No settings means no `config.html`, no `docs/` page and no `message_keys.json`.
-The SDK still prints an `enableMultiJS` notice on every build; that is expected
-for a face with no JS, not an error.
-
-## Screenshots
-
-`screenshots/` holds two per platform, named `<platform>_<version>_<pose>.png`
-and captured at the exact display resolution (no `--scale`; the store rejects
-2x). The date is pinned to 2026-11-16 so every platform shows the same two-digit
-day. `images/` holds 2x versions of the ten-ten pose for the READMEs.
+`screenshots/` holds four styles per colour platform and three on aplite/diorite
+(red is skipped; it would look black). The date is pinned to 2027-11-16, a
+Tuesday, so the below line reads `TUE 16` like the sheet. `images/style-*.png`
+are 2x README copies of the basalt set.
 
 Round-platform screenshots are RGBA with transparent corners; that is the
-emulator's screen mask, not part of the face.
+emulator's screen mask, not the face.
 
 ## Gotchas
 
 - **Aplite lacks the unobstructed-area APIs.** `layer_get_unobstructed_bounds`
-  and `unobstructed_area_service_subscribe` are absent, so both uses are behind
-  `_PBL_API_EXISTS_*` guards. Aplite simply draws the full dial.
-- **Chalk reports no obstruction.** Ten Forty found the same; chalk keeps its
-  full 150px dial and its date under Quick View. Gabbro does report an
-  obstruction: its visible height leaves only a 114px dial, so the date goes.
-- **Set the time after installing on the emulator.** Installing launches the
-  face with whatever clock the emulator had; setting the time afterwards
-  pushes a tick and the face redraws. The capture script does this.
+  and `unobstructed_area_service_subscribe` are absent; both uses are guarded.
+- **Chalk reports no obstruction**, so it never reflows. Gabbro does: Quick View
+  leaves room for a 114px dial.
+- **The settings page is generated.** Do not hand-edit
+  `docs/bauhaus/config.html`; `test/run.sh` fails on drift.
+- **The GitHub repo is still ten-forty.** The `/pebble/` Pages URL used by Ten
+  Forty is a 404; Bauhaus uses the working `/ten-forty/` path. Update both if
+  the repo is renamed.
+- **Set the time and style after installing on the emulator.** Installing
+  launches the face with the emulator's clock and stored style; the tick and
+  AppMessage update it.
 - **`pebble screenshot` does not create directories.** `mkdir -p` first.
-- **Emulator hygiene.** A stale emulator shows the launcher, another face, or a
-  crash dialog. `pebble kill && pebble wipe`, then reinstall.
-- **The UUID is permanent after the first publish.** It is
-  `93c8b851-8d18-4fbf-8050-a6efb9c1023f`; it was frozen when the unlisted release
-  was created on 2026-12-02. Do not regenerate it.
+- **Emulator hygiene.** `pebble kill && pebble wipe`, then reinstall, if the
+  screen shows the launcher or another face.
+- **The UUID is permanent.** `93c8b851-8d18-4fbf-8050-a6efb9c1023f`, frozen at
+  the 1.0.0 submission.
 - **Name check done.** The store already has a watchface called "Bauhaus" (an
   abstract red-disc/blue-field composition). The name is kept deliberately;
   "Bauhaus Dial" is the checked fallback. See `STORE.md`.
 
 ## Publishing state
 
-Version **1.0.0**, submitted **2026-12-02** as an unlisted first release.
-
-- App ID: `67423f32b19d41b7b0732c6b`
-- App page: https://apps.rePebble.com/67423f32b19d41b7b0732c6b
+- **1.0.0** submitted **2026-12-02** as an unlisted first release.
+  App ID `67423f32b19d41b7b0732c6b`,
+  page https://apps.rePebble.com/67423f32b19d41b7b0732c6b.
+- **1.1.0** is built with the four styles and settings page. It has not been
+  submitted yet. The store update should be published unlisted, verified on a
+  real watch, then listed. The 1.0.0 screenshots are now superseded by the
+  1.1.0 style set.
 - Dashboard: https://developer.rebble.com/dashboard
-
-The UUID and `watchapp.watchface` are now frozen. The next step is to install
-from the store link on a real watch, verify it, and flip the listing to Listed.
-The store copy, screenshot list and release checks are in `STORE.md`.

@@ -13,8 +13,9 @@ Watch faces for Pebble. One repo, shared tooling, one face per directory.
   [Build and settings](ten-forty/DEVELOPING.md) ·
   [Design notes](ten-forty/AGENTS.md)
 - **[Bauhaus](bauhaus/)** — a quiet instrument dial built from the watch's own
-  primitives. [Build](bauhaus/README.md) · [Spec](bauhaus/SPEC.md) ·
-  [Design notes](bauhaus/AGENTS.md) · [Store copy](bauhaus/STORE.md).
+  primitives. Four styles and one settings page. [Build](bauhaus/README.md) ·
+  [Spec](bauhaus/SPEC.md) · [Design notes](bauhaus/AGENTS.md) ·
+  [Store copy](bauhaus/STORE.md).
 - **[Porthole](porthole/)** — two round windows on an empty screen; the hour
   and the minute ride invisible orbits like hands. Prototype, unpublished.
   [Build](porthole/README.md) · [Spec](porthole/SPEC.md) ·

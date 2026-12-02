@@ -12,3 +12,5 @@ OUT="$TMP/test_geometry"
 
 "$CC" -std=c11 -Wall -Wextra -Werror -Isrc/c test/test_geometry.c -o "$OUT"
 "$OUT"
+
+node scripts/config-page.js --check
