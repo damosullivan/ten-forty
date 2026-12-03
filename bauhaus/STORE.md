@@ -13,12 +13,12 @@
   only), inverted (2), date below (3). The watch stores the choice.
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** 1.0.0, 1.1.0 and 1.1.1 are submitted; the app is **unlisted**
-(`unlisted: true`, `visible: false`). **1.1.1 is the latest store release**,
-with the thicker 2px ring/ticks, 4/3 hands, the restored 3 o'clock tick, the
-four styles, the settings page and 26 screenshots. The listing description
-says “eleven ticks” and matches the release. Pending sorting on the watch, then
-listing.
+**Status:** 1.0.0, 1.1.0 and 1.1.1 are submitted. **1.1.1 is the latest store
+release and the app is listed** since 2026-12-03 (`unlisted: false`,
+`visible: true`): thicker 2px ring/ticks, 4/3 hands, the restored 3 o'clock
+tick, the four styles, the settings page, 26 screenshots, and the “eleven
+ticks” description. The old `.com` download host is still DNS-down; see the
+outage note below.
 
 ## Description
 
@@ -89,7 +89,7 @@ History:
 - [x] Push the updated settings page and check the live URL.
 - [x] Publish 1.1.1 unlisted, replacing the screenshots.
 - [ ] Install 1.1.1 on the watch and verify the new weight and the 3 tick.
-- [ ] Flip to **Listed**.
+- [x] Flip to **Listed** on 2026-12-03.
 
 A later release needs a fresh version number; screenshot-only uploads need one
 too. Visibility changes do not need a new version.
@@ -115,17 +115,20 @@ pebble publish \
 listed until the app was set back to `visibility=unlisted` through the dashboard
 API. Always read the dashboard's `unlisted` / `visible` fields after a publish.
 
-## Store host outage (2026-12-02)
+## Store host outage (2026-12-03)
 
 The old `rebble.com` API/dashboard hosts (`appstore-api.rebble.com`,
-`developer.rebble.com`) had a DNS outage on 2026-12-02. The new
-`appstore-api.rePebble.com` was up and the store page and dashboard API worked
-through it. The store page's PBW link still points at the old `.com` host, so a
-store install may fail until the DNS recovers. For a real-watch check, use Dev
-Connection / `pebble install --cloudpebble` with the 1.1.1 build instead.
+`developer.rebble.com`) were still failing DNS on 2026-12-03. The new
+`appstore-api.rePebble.com` is up: it served the 1.1.1 PBW successfully
+(verified 75,026 bytes), and the store page, the dashboard API and the listing
+change all work through it. The store page now uses a relative asset path;
+that path 404s on `apps.rePebble.com`, so the website's download link can fail,
+but the phone store uses the new API. If an install still fails, use Dev
+Connection / `pebble install --cloudpebble` with the 1.1.1 build.
 
-The GitHub Pages settings page is independent of the Rebble hosts and was live
-throughout.
+The old dashboard UI is still unreachable; the listing and description were
+changed through the dashboard API. The GitHub Pages settings page is independent
+of the Rebble hosts and was live throughout.
 
 ## First publish (done)
 

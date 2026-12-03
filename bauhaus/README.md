@@ -28,6 +28,11 @@ Pick one in the Pebble app's settings for the face. The page is hosted on
 GitHub Pages: [Bauhaus settings](https://damosullivan.github.io/ten-forty/bauhaus/config.html).
 The watch stores the choice and redraws immediately.
 
+## Install
+
+Bauhaus is on the Pebble app store:
+[Bauhaus](https://apps.rePebble.com/67423f32b19d41b7b0732c6b).
+
 ## Build
 
 ```sh
