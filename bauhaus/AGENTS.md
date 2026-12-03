@@ -18,6 +18,9 @@ One setting selects one of four styles:
 | 2 | Inverted | black field, white ink, white window, black number |
 | 3 | Date below | no window; `TUE 16` under the dial; dial shifted up |
 
+Fresh installs default to **1 (red)**; an existing saved style wins. Black
+remains available in the settings page.
+
 Targets **aplite, basalt, flint, chalk, diorite, emery and gabbro**. The face is
 one C file plus a pure-integer geometry header; the only resource is the 25x25
 launcher icon. The phone side is one JS file that opens the hosted settings
@@ -28,8 +31,9 @@ page. There is no AppMessage key other than `Style`.
 - **Four styles, one selector.** The first build (1.0.0) had no settings. The
   red date was wanted later; four separate builds or four store listings would
   be worse than one style value. The four styles come from the concept sheet.
-- **Red is colour-only.** GColorDarkCandyAppleRed on the colour screens; black
-  on aplite/diorite, where red does not exist. The settings page says so.
+- **Red is the default from 1.1.2.** GColorDarkCandyAppleRed on the colour
+  screens; black on aplite/diorite, where red does not exist. A fresh install
+  opens red; an existing saved style wins. The settings page says so.
 - **Inverted is the sheet's dark variant**, not a separate theme axis. The date
   window goes white with black digits.
 - **Date below follows the sheet's `TUE 16`.** It is the one style that carries
@@ -105,7 +109,7 @@ dial, the below line and the Quick View shrink for every platform.
   `scripts/config-page.js` and committed. It is four preview cards, one Save
   button. The current style arrives in the URL fragment; Save returns
   `{Style:n}` through `pebblejs://close`.
-- **Live URL:** `https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1`.
+- **Live URL:** `https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.2`.
   The GitHub repository is still named **ten-forty**; `/pebble/` is a 404. If
   the repo is renamed, update `CONFIG_URL` in `src/pkjs/index.js` and the path
   comment in the generator. Pages caches HTML, so bump the `?v=` when the page
@@ -157,15 +161,16 @@ pebble send-app-message --emulator basalt --int 10000=1
 pebble screenshot --no-open --emulator basalt /tmp/out.png
 ./test/run.sh                        # geometry + config-page drift
 node scripts/config-page.js --write  # after changing the page
-./scripts/capture-screenshots.sh     # 1.1.1 store set, exact display size
+./scripts/capture-screenshots.sh     # 1.1.2 store set, exact display size
 ../scripts/build-all.sh              # every face in the monorepo
 ```
 
-`screenshots/` holds four styles per colour platform and three on aplite/diorite
-(red is skipped; it would look black). The 1.1.1 set is the current one; the
-1.0.0 and 1.1.0 sets remain for history. The date is pinned to 2027-11-16, a
-Tuesday, so the below line reads `TUE 16` like the sheet. `images/style-*.png`
-are 2x README copies of the basalt set.
+`screenshots/` holds four styles per colour platform and three on aplite/diorite.
+Red is the default and leads the colour set; on the 1-bit screens it renders
+black, so those platforms get the red-fallback, inverted and below shots. The
+1.1.2 set is the current one; the older sets remain for history. The date is
+pinned to 2027-11-16, a Tuesday, so the below line reads `TUE 16` like the
+sheet. `images/style-*.png` are 2x README copies of the basalt set, red first.
 
 Round-platform screenshots are RGBA with transparent corners; that is the
 emulator's screen mask, not the face.

@@ -3,8 +3,8 @@
 A quiet instrument dial for Pebble, built from the watch's own primitives.
 
 <p align="center">
+  <img src="images/style-red.png" height="170" alt="Red date, the default">
   <img src="images/style-black.png" height="170" alt="Black date">
-  <img src="images/style-red.png" height="170" alt="Red date">
   <img src="images/style-inverted.png" height="170" alt="Inverted">
   <img src="images/style-below.png" height="170" alt="Date below">
 </p>
@@ -17,9 +17,9 @@ animation.
 
 One setting, four faces:
 
+- **Red date** — the default. A black dial with the window in dark red; on the
+  1-bit watches the window is black.
 - **Black date** — the original face: a black window at 3.
-- **Red date** — the same face with the window in dark red. Colour screens only;
-  the 1-bit watches fall back to black.
 - **Inverted** — black field, white dial and hands, white date window.
 - **Date below** — no window; the weekday and day sit under the dial as
   `TUE 16`, and the dial moves up to make room.

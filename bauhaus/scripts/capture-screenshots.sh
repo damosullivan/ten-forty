@@ -6,9 +6,9 @@
 # images/ holds the 2x files the READMEs use.
 #
 # 10:10 is the concept-sheet pose. The date is pinned to 2027-11-16, a Tuesday,
-# so the date-below style reads "TUE 16" exactly as the sheet does. The red
-# style is colour-only; on the 1-bit screens it falls back to black, so those
-# platforms get black, inverted and below instead of a duplicate.
+# so the date-below style reads "TUE 16" exactly as the sheet does. Red is the
+# default style and leads the colour set; on the 1-bit screens it renders black,
+# so those platforms get the red-fallback, inverted and below shots.
 #
 # The style is sent after the install: the app is already running and the
 # message persists the choice and redraws. The id is read from
@@ -52,15 +52,19 @@ shot() { # platform style name
 }
 
 for p in aplite basalt flint chalk diorite emery gabbro; do
-  shot "$p" 0 "1-black" || continue
-
-  # Red only exists on the colour screens; 1-bit falls back to the black window.
   case "$p" in
-    aplite|diorite) ;;
-    *) shot "$p" 1 "2-red" || continue ;;
+    aplite|diorite)
+      # Red is the default but has no colour here; the red style renders black.
+      shot "$p" 1 "1-red-fallback" || continue
+      shot "$p" 2 "2-inverted" || continue
+      shot "$p" 3 "3-below"
+      ;;
+    *)
+      shot "$p" 1 "1-red" || continue
+      shot "$p" 0 "2-black" || continue
+      shot "$p" 2 "3-inverted" || continue
+      shot "$p" 3 "4-below"
+      ;;
   esac
-
-  shot "$p" 2 "3-inverted" || continue
-  shot "$p" 3 "4-below"
 done
 say done

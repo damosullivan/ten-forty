@@ -396,10 +396,12 @@ static void window_unload(Window *window) {
 }
 
 int main(void) {
+  /* Red is the default for a fresh install. A style the user has already saved
+   * wins; the store update does not overwrite it. */
   s_style = persist_exists(PERSIST_STYLE)
                 ? (uint8_t)persist_read_int(PERSIST_STYLE)
-                : STYLE_BLACK;
-  if (s_style >= STYLE_COUNT) s_style = STYLE_BLACK;
+                : STYLE_RED;
+  if (s_style >= STYLE_COUNT) s_style = STYLE_RED;
 
   s_window = window_create();
   window_set_background_color(s_window, bg_color());

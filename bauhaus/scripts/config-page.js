@@ -5,7 +5,7 @@
  *   node scripts/config-page.js --check   # fail if the page is stale
  *
  * GitHub Pages serves the file as-is. The phone opens
- *   https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1
+ *   https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.2
  * with the current style in the fragment. The page returns {Style:n} through
  * pebblejs://close.
  *
@@ -18,14 +18,21 @@ var fs = require('fs');
 var path = require('path');
 
 var OUT = path.join(__dirname, '..', '..', 'docs', 'bauhaus', 'config.html');
-var DEFAULT_STYLE = 0;
+var DEFAULT_STYLE = 1;
 
 var STYLES = [
-  { value: 0, key: 'black', label: 'Black date' },
   { value: 1, key: 'red', label: 'Red date' },
+  { value: 0, key: 'black', label: 'Black date' },
   { value: 2, key: 'inverted', label: 'Inverted' },
   { value: 3, key: 'below', label: 'Date below' }
 ];
+
+function styleLabel(value) {
+  for (var i = 0; i < STYLES.length; i++) {
+    if (STYLES[i].value === value) return STYLES[i].label;
+  }
+  return '';
+}
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -49,7 +56,7 @@ function preview(style) {
   }
 
   var s = '<svg viewBox="0 0 112 148" role="img" aria-label="' +
-          esc(STYLES[style].label) + '">';
+          esc(styleLabel(style)) + '">';
   s += '<rect width="112" height="148" rx="7" fill="' + bg + '"/>';
   s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r +
        '" fill="none" stroke="' + ink + '" stroke-width="2"/>';
@@ -146,7 +153,7 @@ function buildHtml() {
          'redraws immediately.</p>' +
          '<div class="grid">' + body + '</div>' +
          '<button id="save">Save</button>' +
-         '<small>Red is a colour-screen style; 1-bit watches show it as black. ' +
+         '<small>Red is the default. On 1-bit watches the red window falls back to black. ' +
          'The date-below style uses a slightly smaller dial on the round screens.</small>' +
          '<script>' + js + '<\/script></body></html>\n';
 }

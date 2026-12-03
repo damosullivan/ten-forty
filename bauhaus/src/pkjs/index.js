@@ -15,11 +15,11 @@
  * scripts/config-page.js.
  */
 
-var CONFIG_URL = 'https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.1';
+var CONFIG_URL = 'https://damosullivan.github.io/ten-forty/bauhaus/config.html?v=1.1.2';
 
-/* Mirrors DEFAULT_STYLE in scripts/config-page.js. If you add a style or a
- * setting, change both. */
-var DEFAULT_OPTS = { Style: 0 };
+/* Mirrors DEFAULT_STYLE in scripts/config-page.js. Red is the default for a
+ * fresh install; the watch always sends its saved style once it has one. */
+var DEFAULT_OPTS = { Style: 1 };
 
 function loadOpts() {
   try {

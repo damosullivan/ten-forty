@@ -39,15 +39,16 @@ vocabulary and draws it.
 - **Date:** a 22x14px black square at 3 o'clock, the day number reversed out in
   the system font at about 10px. No weekday. One alternative style puts
   `TUE 16` below the dial instead.
-- **Styles:** black date; red date on colour screens (black on 1-bit);
-  inverted; date below. One setting selects one. Black on white is the default.
+- **Styles:** red date (the default on colour screens; black on the 1-bit
+  screens), black date, inverted, date below. One setting selects one.
 - **Motion:** none. The minute hand jumps once a minute; the hour hand moves in
   half-degree steps. No timer between minutes.
 - **Type:** system font for the date only. The dial has no text.
 
 Refined after real-watch testing (2026-12-02): the ring and ticks went from 1px
 to 2px, the hands from 3/2 to 4/3, and the 3 o'clock tick was restored outside
-the date window. The 1px hairlines disappeared on the watch.
+the date window. The 1px hairlines disappeared on the watch. Red date became the
+default style in 1.1.2; black remains a choice.
 
 ## Platform
 

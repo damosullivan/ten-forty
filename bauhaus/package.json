@@ -1,7 +1,7 @@
 {
   "name": "bauhaus",
   "author": "Damien",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -41,5 +41,5 @@
       ]
     }
   },
-  "description": "A quiet instrument dial for Pebble: a white dial, a thin black ring, baton hands and a date window. Four styles: black date, red date, inverted, and the date below the dial. Drawn from vector primitives and the system font, with no second hand."
+  "description": "A quiet instrument dial for Pebble: a white dial, a thin black ring, baton hands and a date window. Four styles: red date (the default on colour screens), black date, inverted, and the date below the dial. Drawn from vector primitives and the system font, with no second hand."
 }
