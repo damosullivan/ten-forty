@@ -84,8 +84,8 @@ Chalk/Emery/Gabbro). The system font tops out at 49px, which was too soft for
 this face. Roboto is Apache 2.0; the licence is in
 `resources/fonts/LICENSE.txt`.
 
-Version **0.1.1**, published **unlisted** on 2026-12-03 (0.1.0 was the first
-build) for a real-watch test.
+Version **0.1.1**, published **listed** on 2026-12-03 (0.1.0 was the first
+build); the first real-watch test is next.
 [Store page](https://apps.rePebble.com/ced42b718bcc4091916004ba). The UUID
 `ce084203-5afa-4ba3-a2b7-79358a174bd3` is now frozen; the next release needs a
 fresh version.

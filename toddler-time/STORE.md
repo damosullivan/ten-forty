@@ -14,9 +14,9 @@
 - **Source:** https://github.com/damosullivan/ten-forty
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** **0.1.1** is the latest **Unlisted** release (2026-12-03); 0.1.0 was
-the first build (2026-12-02). The app is `visible: false`, `unlisted: true`;
-the direct page resolves for installation and the store search hides it.
+**Status:** **0.1.1** is the latest **Listed** release (2026-12-03); 0.1.0 was
+the first build (2026-12-02). The app is `visible: true`, `unlisted: false`;
+it appears in the store search and browsing.
 
 ## Description
 
@@ -77,7 +77,8 @@ the store rejects it, **First Clock** is the fallback.
 - [ ] Install on the Time Steel; verify the five stages, the settings page and
       the double-tap quiz. The store's PBW link still names the old host, so
       use Cloudpebble until it recovers.
-- [ ] Flip to **Listed** when the design is approved.
+- [x] Flip to **Listed** on 2026-12-03 (the hardware test is still the next
+      step).
 
 A later release needs a fresh version number; screenshot-only uploads need one
 too. Visibility changes do not need a new version.
@@ -140,7 +141,7 @@ they do not claim the store download is fixed.
 / `visible` fields after a publish and set them back with the dashboard API if
 the app is visible.
 
-## Setting the app unlisted
+## Setting visibility
 
 The dashboard uses an HttpOnly session cookie; the CLI's Bearer token is not
 enough for `/api/dashboard/...`. Exchange the CLI's Firebase ID token for a
@@ -153,12 +154,15 @@ curl -s -c /tmp/pebble-cookies -X POST -H 'Content-Type: application/json' \
   https://appstore-api.repebble.com/api/auth/firebase/session
 
 curl -s -b /tmp/pebble-cookies -X PATCH \
-  --form-string "visibility=unlisted" \
+  --form-string "visibility=listed" \
   https://appstore-api.repebble.com/api/dashboard/apps/ced42b718bcc4091916004ba
 ```
 
-Then `GET /api/dashboard/apps/<id>` and check `visible: false`,
-`unlisted: true`. Use `--form-string` for text fields containing `;`: curl's
+Use `listed` to make it public, `unlisted` to hide it from search, and
+`hidden` to take it down. The 0.1.1 listing is `listed`: `visible: true`,
+`unlisted: false`. Then `GET /api/dashboard/apps/<id>` to verify.
+
+Use `--form-string` for text fields containing `;`: curl's
 `-F` treats the rest of the value after a semicolon as form parameters and
 truncates it. The description was restored this way after the first PATCH.
 

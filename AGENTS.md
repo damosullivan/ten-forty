@@ -17,7 +17,7 @@ project, built and published from its own directory:
   orbits. Prototype at 0.1.0, unpublished.
 - `toddler-time/` — the first clock: the hour big, the minutes as a fraction,
   five stages from half hours to five minutes, and a double-tap quiz.
-  Unlisted at 0.1.1.
+  Listed at 0.1.1.
 
 The repo does not give Pebble a workspace: `pebble build` still runs inside one
 project directory. The repo shares the context, not the build system.
