@@ -208,13 +208,15 @@ emulator's screen mask, not the face.
   App ID `67423f32b19d41b7b0732c6b`,
   page https://apps.rePebble.com/67423f32b19d41b7b0732c6b.
 - **1.1.0** submitted with the four styles, the settings page and 26 screenshots.
-- **1.1.1** is the latest store release, submitted **2026-12-02**, with the
-  thicker 2px ring/ticks, 4/3 hands, the restored 3 o'clock tick, 26 screenshots
-  and the “eleven ticks” description. It was kept unlisted for the watch pass,
-  then **listed on 2026-12-03** (`unlisted: false`, `visible: true`). That
-  visibility change went through the dashboard API, not a new release.
+- **1.1.1** submitted **2026-12-02** with the thicker 2px ring/ticks, 4/3 hands
+  and the restored 3 o'clock tick; listed on 2026-12-03.
+- **1.1.2** is the latest store release, submitted and listed **2026-12-03**.
+  Red date is the fresh-install default (existing saved styles win), the
+  settings page defaults to red, and the store set is red-first. The listing
+  description names red as the default. The app is listed
+  (`unlisted: false`, `visible: true`).
 - **CLI bug:** `pebble-tool` 5.1.2 ignores `--is-published`; it hardcodes
-  `isPublished: "true"` and creates apps `visible: "true"`. Both releases were
-  briefly listed. Check the dashboard's `unlisted`/`visible` after a publish and
-  set `visibility=unlisted` if needed.
+  `isPublished: "true"` and creates apps `visible: "true"`. Check the dashboard's
+  `unlisted`/`visible` after a publish and use `visibility=unlisted` or
+  `visibility=listed` through the dashboard API if needed.
 - Dashboard: https://developer.rebble.com/dashboard
