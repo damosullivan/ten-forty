@@ -183,7 +183,8 @@ display size. `screenshots/` names them `<platform>_<version>_<pose>.png`.
 
 ## Publishing state
 
-Version **0.1.0**, published **unlisted** on 2026-12-02.
+Version **0.1.1**, latest **unlisted** release, published 2026-12-03. 0.1.0
+was the first build on 2026-12-02.
 
 - App ID: `ced42b718bcc4091916004ba`
 - App page: https://apps.rePebble.com/ced42b718bcc4091916004ba
@@ -192,9 +193,13 @@ Version **0.1.0**, published **unlisted** on 2026-12-02.
   `visible: true` / `isPublished: true`, so the visibility was set back through
   the dashboard API; the exact commands are in `STORE.md`.
 - The settings page is the `/ten-forty/` Pages path. `/pebble/` is a 404.
-- Next: install from the store on the Time Steel, verify the five stages, the
-  settings page and the double-tap quiz, then flip to **Listed** when the
-  design is approved.
+- 0.1.1 is the same face, rebuilt for the current store host. The store page
+  now shows 0.1.1, but its PBW link still names the old
+  `appstore-api.rebble.com` host, which is down; the new
+  `appstore-api.rePebble.com` serves the same asset. Until the old host
+  recovers, install with Dev Connection / `pebble install --cloudpebble`.
+- Next: install on the Time Steel, verify the five stages, the settings page
+  and the double-tap quiz, then flip to **Listed** when the design is approved.
 
 `watchapp.watchface` is true and cannot change after submission. Store copy is
 in `STORE.md`.
