@@ -9,10 +9,12 @@
  *   above       = still to come ("to")
  *   below       = already gone ("past")
  *
- * The first two stages keep the clock hour and show the elapsed fraction. From
- * STAGE_QUARTER_SPOKEN the hour becomes the one in the phrase, so 3:45 reads
- * "a quarter / 4". The offset is always 5, 10, 15, 20, 25 or 30, so the face
- * never shows a minute count above 30.
+ * The first two stages draw pies and never exceed half: "past" keeps the
+ * clock hour with the elapsed pie below, and stage 2's :45 takes the spoken
+ * form with a quarter pie above the next hour. From STAGE_QUARTER_SPOKEN the
+ * hour becomes the one in the phrase and the fraction is written, so 3:45
+ * reads "a quarter / 4". The offset is always 5, 10, 15, 20, 25 or 30, so the
+ * face never shows a minute count above 30.
  */
 #pragma once
 
@@ -95,8 +97,17 @@ static inline TtReading tt_reading(int hour24, int minute, TtStage stage) {
   }
 
   if (!tt_spoken(stage)) {
-    /* Clock hour: the fraction is how much of the hour has gone, so it is
-     * always below and always sweeps clockwise from 12. */
+    /* The pie stages. "Past" keeps the clock hour and sweeps the elapsed
+     * fraction clockwise from 12; stage 2's :45 instead names the next hour
+     * with a quarter pie above it, so no pie ever exceeds half. */
+    if (stage == STAGE_QUARTER && landmark == 45) {
+      r.side = TT_SIDE_ABOVE;
+      r.hour = tt_hour12(hour24 + 1);
+      r.symbol = TT_PIE;
+      r.num = 1;
+      r.den = 4;
+      return r;
+    }
     r.side = TT_SIDE_BELOW;
     if (landmark == 15) {
       r.symbol = TT_PIE;
@@ -106,10 +117,6 @@ static inline TtReading tt_reading(int hour24, int minute, TtStage stage) {
       r.symbol = TT_PIE;
       r.num = 1;
       r.den = 2;
-    } else if (landmark == 45) {
-      r.symbol = TT_PIE;
-      r.num = 3;
-      r.den = 4;
     }
     return r;
   }

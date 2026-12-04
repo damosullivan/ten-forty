@@ -56,7 +56,7 @@ int main(void) {
         }
 
         if (r.side == TT_SIDE_ABOVE) {
-          check(spoken, "only the spoken stages say 'to'");
+          check(s >= STAGE_QUARTER, "quarters onward say 'to'");
           check(r.hour == tt_hour12(h + 1), "the 'to' hour comes next");
         } else {
           check(r.hour == tt_hour12(h), "the past hour is the clock hour");
@@ -74,10 +74,9 @@ int main(void) {
                 "a written fraction is 1/2 or 1/4");
         }
         if (r.symbol == TT_PIE) {
-          check(!spoken, "pies only in the clock stages");
-          check((r.num == 1 && (r.den == 2 || r.den == 4)) ||
-                    (r.num == 3 && r.den == 4),
-                "a pie is 1/4, 1/2 or 3/4");
+          check(!spoken, "pies only in the pie stages");
+          check(r.num == 1 && (r.den == 2 || r.den == 4),
+                "a pie is 1/4 or 1/2, never more");
         }
       }
     }
@@ -90,7 +89,7 @@ int main(void) {
   r = tt_reading(3, 30, STAGE_HALF);
   expect(&r, 3, TT_PIE, TT_SIDE_BELOW, 1, 2, 0, "stage 1 3:30");
   r = tt_reading(3, 45, STAGE_QUARTER);
-  expect(&r, 3, TT_PIE, TT_SIDE_BELOW, 3, 4, 0, "stage 2 3:45");
+  expect(&r, 4, TT_PIE, TT_SIDE_ABOVE, 1, 4, 0, "stage 2 3:45");
   r = tt_reading(3, 45, STAGE_QUARTER_SPOKEN);
   expect(&r, 4, TT_STACK, TT_SIDE_ABOVE, 1, 4, 0, "stage 3 3:45");
   r = tt_reading(3, 30, STAGE_QUARTER_SPOKEN);
@@ -105,6 +104,8 @@ int main(void) {
   expect(&r, 4, TT_NUMBER, TT_SIDE_ABOVE, 0, 0, 25, "stage 5 3:35");
 
   /* Hour wraps: 11:45 names twelve, 12:45 names one, midnight is twelve. */
+  r = tt_reading(11, 45, STAGE_QUARTER);
+  expect(&r, 12, TT_PIE, TT_SIDE_ABOVE, 1, 4, 0, "stage 2 11:45 -> twelve");
   r = tt_reading(11, 45, STAGE_QUARTER_SPOKEN);
   expect(&r, 12, TT_STACK, TT_SIDE_ABOVE, 1, 4, 0, "11:45 -> twelve");
   r = tt_reading(12, 45, STAGE_QUARTER_SPOKEN);

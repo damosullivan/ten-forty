@@ -28,8 +28,8 @@ The new numbers she meets are just 11, 12, 20 and 25.
 | Stage | Readings per hour | Mark | Example |
 |---|---|---|---|
 | 1 · Half hours | 2 | pie | `3` with a half-pie below |
-| 2 · Quarters, clock hour | 4 | pie | `3` with a three-quarter-pie below |
-| 3 · Quarters, to / past | 4 | written fraction | `1/4` above `4` |
+| 2 · Quarters, pies | 4 | pie | `3` with a quarter-pie below; quarter-pie above `4` |
+| 3 · Quarters, written fractions | 4 | written fraction | `1/4` above `4` |
 | 4 · Ten minutes | 6 | written fraction + numbers | `20` above `4` |
 | 5 · Five minutes | 12 | written fraction + numbers | `25` above `4` |
 

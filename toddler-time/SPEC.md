@@ -28,21 +28,24 @@ and 25.
 | Stage | Step | Readings/hour | Mark | Example |
 |---|---|---|---|---|
 | 1 · Half hours | 30 | 2 | pie | `3` with a half-pie below |
-| 2 · Quarters, clock hour | 15 | 4 | pie | `3` with a three-quarter-pie below |
-| 3 · Quarters, to / past | 15 | 4 | written fraction | `1/4` above `4` |
+| 2 · Quarters, pies | 15 | 4 | pie | `3` with a quarter-pie below; quarter-pie above `4` |
+| 3 · Quarters, written fractions | 15 | 4 | written fraction | `1/4` above `4` |
 | 4 · Ten minutes | 10 | 6 | fraction + numbers | `20` above `4` |
 | 5 · Five minutes | 5 | 12 | fraction + numbers | `25` above `4` |
 
-Stages 1–2 keep the **current** hour and show the elapsed fraction, always
-below. Stage 3 is the leap to the **spoken** hour: 3:45 becomes `1/4` above
-`4`, while 3:30 is still `1/2` below `3`. Stages 4–5 add the ten- and
-five-minute distances.
+Stages 1–2 keep the **current** hour for "past" and show the elapsed fraction
+below it; no pie ever exceeds half. Stage 2's :45 names the **next** hour with
+a quarter pie above it, and stage 3 writes the same reading as a fraction:
+3:45 becomes `¼` pie above `4` at stage 2 and `1/4` above `4` at stage 3,
+while 3:30 is still `½` below `3`. Stages 4–5 add the ten- and five-minute
+distances.
 
 The progression is deliberate:
 
 1. the hour and the half;
-2. fractions of the hour (quarter, half, three quarters);
-3. the same quarter on the other side of the next hour;
+2. fractions of the hour (quarter, half), with the quarter-to pie as the
+   first step toward the next hour;
+3. the same quarter written above the next hour;
 4. counting by tens;
 5. counting by fives.
 

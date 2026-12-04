@@ -9,8 +9,8 @@
 - **Version:** 0.1.1 (latest, 2026-12-03); 0.1.0 was the first unlisted release
 - **Category:** Watchface
 - **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
-- **Settings:** one **Stage** — half hours, quarters (clock), quarters
-  (to/past), ten minutes, five minutes. The watch stores the choice.
+- **Settings:** one **Stage** — half hours, quarters (pies), quarters
+  (written fractions), ten minutes, five minutes. The watch stores the choice.
 - **Source:** https://github.com/damosullivan/ten-forty
 - Dashboard: https://developer.rebble.com/dashboard
 

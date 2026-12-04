@@ -42,8 +42,8 @@ function buildConfigHtml() {
   var fields = [
     ['Stage', 'Stage', [
       ['0', '1 · Half hours'],
-      ['1', '2 · Quarters, clock hour'],
-      ['2', '3 · Quarters, to / past'],
+      ['1', '2 · Quarters, pies'],
+      ['2', '3 · Quarters, written fractions'],
       ['3', '4 · Ten minutes'],
       ['4', '5 · Five minutes']
     ]]

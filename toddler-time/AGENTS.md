@@ -17,11 +17,12 @@ settings page.
 
 ## Decisions, and why
 
-- **The hour is the one you say, from stage 3.** At 3:45 the big number is `4`,
-  with `1/4` above. This is the spoken form, not the digital one. Stages 1–2
-  keep the current hour because they are about fractions of the hour; stage 3
-  is the leap to “quarter to”. The hour is never shown alone until it has
-  actually struck, so the face never claims “four o’clock” early.
+- **The hour is the one you say.** At 3:45 the big number is `4`. Stage 2 gets
+  there for its :45 only, with a quarter pie above it; from stage 3 every "to"
+  reading names the next hour. This is the spoken form, not the digital one.
+  Stages 1–2 otherwise keep the current hour because they are about fractions
+  of the hour. The hour is never shown alone until it has actually struck, so
+  the face never claims “four o’clock” early.
 - **Floor, not nearest.** The face changes exactly on the landmark and never
   names a time that has not happened. A reading is stale for the rest of its
   step; that is what the coarse stage is for.
@@ -30,8 +31,10 @@ settings page.
   about 50px between “half past” and “quarter to”. Calm wins.
 - **Pie at stages 1–2, written fraction from stage 3.** The pie is the
   pre-reader step; the stacked `1/4` is the notation step and leans into the
-  numbers. 15 and 30 stay fractions at every stage, so the face never shows a
-  minute count above 30.
+  numbers. No pie exceeds ½ — the ¾ pie that once sat under the clock hour at
+  :45 matched no spoken phrase a child ever hears and has been replaced by
+  “¼ above the next hour”. 15 and 30 stay fractions at every stage, so the
+  face never shows a minute count above 30.
 - **Bundled Roboto Bold, not the system font.** The system numeral tops out at
   49px, which was too soft. The mockups used 63px on the 144px screens. The
   bundled font is digits only, so the resource is small. Roboto is Apache 2.0;
@@ -52,7 +55,7 @@ returns the named hour, the symbol, the side and the offset:
 | Stage | Step | 0 | 15 | 30 | 45 |
 |---|---|---|---|---|---|
 | 1 · half | 30 | `3` | — | `3` + ½ pie below | — |
-| 2 · quarters clock | 15 | `3` | `3` + ¼ pie below | `3` + ½ pie below | `3` + ¾ pie below |
+| 2 · quarters pie | 15 | `3` | `3` + ¼ pie below | `3` + ½ pie below | ¼ pie above `4` |
 | 3 · quarters spoken | 15 | `3` | `3` + 1/4 below | `3` + 1/2 below | 1/4 above `4` |
 | 4 · ten | 10 | `3` | — | `3` + 1/2 below | — |
 | 5 · five | 5 | `3` | `3` + 1/4 below | `3` + 1/2 below | 1/4 above `4` |
@@ -131,7 +134,7 @@ changes, re-measure with a screenshot rather than trusting the number.
 
 | Setting | Id | Values | Default |
 |---|---|---|---|
-| Stage | 10000 | 0 half, 1 quarters clock, 2 quarters to/past, 3 ten, 4 five | 0 |
+| Stage | 10000 | 0 half, 1 quarters pie, 2 quarters written, 3 ten, 4 five | 0 |
 | Test | 10001 | 1 quiz, 0 dismiss | dev only |
 
 - Persist key **1**.

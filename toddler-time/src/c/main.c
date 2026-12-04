@@ -2,9 +2,9 @@
  *
  * Five stages round the time to a landmark. The big number is the hour you
  * say; the small mark is how far from it, above for "to" and below for
- * "past". Stages 1-2 keep the clock hour and show the elapsed fraction;
- * stages 3-5 use the spoken hour and a written fraction. Redrawn once a
- * minute; no animation.
+ * "past". Stages 1-2 keep the clock hour for "past" and draw elapsed pies
+ * that never exceed half; stage 2's :45 and stages 3-5 name the next hour;
+ * stages 3-5 write the fraction. Redrawn once a minute; no animation.
  */
 #include <pebble.h>
 #include <stdlib.h>
