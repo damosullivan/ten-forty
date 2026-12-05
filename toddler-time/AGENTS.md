@@ -186,8 +186,8 @@ display size. `screenshots/` names them `<platform>_<version>_<pose>.png`.
 
 ## Publishing state
 
-Version **0.1.1**, latest **listed** release, published 2026-12-03. 0.1.0 was
-the first build on 2026-12-02.
+Version **0.1.2**, latest **listed** release, published 2026-12-05. 0.1.1 was
+2026-12-03 and 0.1.0 the first build on 2026-12-02.
 
 - App ID: `ced42b718bcc4091916004ba`
 - App page: https://apps.rePebble.com/ced42b718bcc4091916004ba
@@ -196,11 +196,8 @@ the first build on 2026-12-02.
   5.1.2 CLI hardcodes `visible: true` / `isPublished: true`; the visibility is
   managed through the dashboard API, and the exact commands are in `STORE.md`.
 - The settings page is the `/ten-forty/` Pages path. `/pebble/` is a 404.
-- 0.1.1 is the same face, rebuilt for the current store host. The store page
-  now shows 0.1.1, but its PBW link still names the old
-  `appstore-api.rebble.com` host, which is down; the new
-  `appstore-api.rePebble.com` serves the same asset. Until the old host
-  recovers, install with Dev Connection / `pebble install --cloudpebble`.
+- The `rebble.com` store-host outage recovered by 2026-12-05; `pebble publish`
+  works against the default `appstore-api.repebble.com` with no `--api-base`.
 - Next: install on the Time Steel, verify the five stages, the settings page
   and the double-tap quiz.
 

@@ -6,7 +6,8 @@
 - **UUID:** `ce084203-5afa-4ba3-a2b7-79358a174bd3` (frozen 2026-12-02)
 - **App ID:** `ced42b718bcc4091916004ba`
 - **App page:** https://apps.rePebble.com/ced42b718bcc4091916004ba
-- **Version:** 0.1.1 (latest, 2026-12-03); 0.1.0 was the first unlisted release
+- **Version:** 0.1.2 (latest, 2026-12-05); 0.1.1 was 2026-12-03, 0.1.0 the
+  first unlisted release
 - **Category:** Watchface
 - **Platforms:** aplite, basalt, flint, chalk, diorite, emery, gabbro
 - **Settings:** one **Stage** — half hours, quarters (pies), quarters
@@ -14,9 +15,9 @@
 - **Source:** https://github.com/damosullivan/ten-forty
 - Dashboard: https://developer.rebble.com/dashboard
 
-**Status:** **0.1.1** is the latest **Listed** release (2026-12-03); 0.1.0 was
-the first build (2026-12-02). The app is `visible: true`, `unlisted: false`;
-it appears in the store search and browsing.
+**Status:** **0.1.2** is the latest **Listed** release (2026-12-05); 0.1.1 was
+2026-12-03 and 0.1.0 the first build (2026-12-02). The app is `visible: true`,
+`unlisted: false`; it appears in the store search and browsing.
 
 ## Description
 
@@ -33,7 +34,7 @@ dashboard if the copy changes.
 ## Settings page
 
 ```
-https://damosullivan.github.io/ten-forty/toddler-time/config.html?v=2
+https://damosullivan.github.io/ten-forty/toddler-time/config.html?v=3
 ```
 
 The repo is still named `ten-forty`; `/pebble/` is a 404. The page is generated
@@ -74,9 +75,9 @@ the store rejects it, **First Clock** is the fallback.
 - [x] Publish **Unlisted** on 2026-12-02.
 - [x] Confirm `unlisted: true`, `visible: false`.
 - [x] Rebuild 0.1.1 and re-publish on 2026-12-03 (store host).
+- [x] Publish **0.1.2** on 2026-12-05 (stage 2's :45 reads quarter to).
 - [ ] Install on the Time Steel; verify the five stages, the settings page and
-      the double-tap quiz. The store's PBW link still names the old host, so
-      use Cloudpebble until it recovers.
+      the double-tap quiz.
 - [x] Flip to **Listed** on 2026-12-03 (the hardware test is still the next
       step).
 
@@ -141,6 +142,33 @@ they do not claim the store download is fixed.
 / `visible` fields after a publish and set them back with the dashboard API if
 the app is visible.
 
+## 0.1.2 (done, 2026-12-05)
+
+Stage 2's :45 now names the next hour with a quarter pie above it instead of
+the three-quarter pie under the clock hour. The old rebble.com host had
+recovered, so the default API base worked:
+
+```sh
+pebble publish \
+  --pbw build/toddler-time.pbw \
+  --release-notes "0.1.2: stage 2's 3:45 now reads quarter to the next hour - a quarter pie above 4 - instead of the three-quarter pie under 3. No pie on the face exceeds half." \
+  --replace-screenshots \
+  --no-gif-all-platforms \
+  --is-published \
+  --non-interactive \
+  --version 0.1.2 \
+  --screenshots screenshots/basalt_0.1.0_quarter-to.png \
+                screenshots/basalt_0.1.0_half-past.png \
+                screenshots/basalt_0.1.0_three-o-clock.png \
+                screenshots/basalt_0.1.0_quarter-past-pie.png \
+                screenshots/basalt_0.1.0_ten-to.png \
+                screenshots/basalt_0.1.0_five-past.png
+```
+
+The screenshots are reused again: none of the six poses showed the old
+¾ reading (quarter-past-pie is the unchanged ¼-below pose). Verified after
+upload: `visible: true`, `unlisted: false`, 0.1.2 live on all seven platforms.
+
 ## Setting visibility
 
 The dashboard uses an HttpOnly session cookie; the CLI's Bearer token is not
@@ -169,13 +197,11 @@ truncates it. The description was restored this way after the first PATCH.
 The dashboard itself is at https://appstore-api.rebble.com/dashboard; the app
 edit page is `/dashboard/apps/<id>/edit`.
 
-## Store host outage
+## Store host outage (recovered)
 
-The old `rebble.com` API/dashboard hosts had a DNS outage on 2026-12-02 and
-were still down on 2026-12-03. The new `appstore-api.rePebble.com` was up and
-the store page and dashboard API worked through it. The published PBW resolves
-through the new host (`appstore-api.rePebble.com` redirects to Cloudflare R2),
-but the store page's PBW field still names the old
-`appstore-api.rebble.com` host, so a store install may fail until the DNS
-recovers. Try the store page first; if the install fails, use Dev Connection /
-`pebble install --cloudpebble` with `build/toddler-time.pbw`.
+The old `rebble.com` API/dashboard hosts had a DNS outage on 2026-12-02. The
+new `appstore-api.rePebble.com` was up through the outage, but the store
+page's PBW field still names the old `appstore-api.rebble.com` host, so a
+store install failed until DNS recovered. **It had recovered by 2026-12-05**:
+the 0.1.2 publish went through the default `https://appstore-api.repebble.com`
+base with no `--api-base` override and store installs should work again.
